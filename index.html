@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leonida Runbook</title>
-<meta name="claude:search" content="An unofficial, cinematic route guide to Grand Theft Auto VI. It lists all 91 story missions in order, with every side job, Strangers and Freaks strand and stat boost placed where it first unlocks, and each entry shows who gives it, where to go, what triggers it, rewards, choices and missables. You can tick missions off as you play, open any entry as a full-screen dossier, and use an ending planner that walks the finale's branching tree. Similar to a game wiki walkthrough or a 100% completion checklist, set against illustrated sunset scenes of the Florida-style Keys and city.">
+<meta name="claude:search" content="An unofficial, cinematic route guide to Grand Theft Auto VI. It lists all 91 story missions in order, with every side job, Strangers and Freaks strand and stat boost placed where it first unlocks, and each entry shows who gives it, where to go, what triggers it, rewards, choices and missables. Each chapter also has a garage panel with three car picks (daily driver, fast car, off-road) showing where to get them and their tracker status. You can tick missions off as you play, open any entry as a full-screen dossier, and use an ending planner that walks the finale's branching tree. Similar to a game wiki walkthrough or a 100% completion checklist, set against illustrated sunset scenes of the Florida-style Keys and city.">
 <meta name="description" content="Unofficial GTA VI route guide: all 91 story missions in order, with every side job, Strangers and Freaks strand and stat boost placed where it unlocks, plus an ending planner.">
 <meta name="theme-color" content="#061b1e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,6 +345,52 @@ p{margin:0}
 .check li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--gold);transform:translateY(-1px)}
 .enote{margin-top:16px;font-size:15px;color:var(--mute);max-width:80ch}
 
+/* garage panels */
+.gar{margin:0 0 30px;padding:clamp(14px,2.4vw,22px);border-radius:20px;background:linear-gradient(160deg,#0e3135,#081f22);border:1px solid var(--line)}
+.gh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;margin-bottom:6px}
+.gar h3{font-size:30px}
+.gn{color:var(--mute);font-size:15px;max-width:78ch;margin-bottom:14px}
+.gb{display:none;gap:8px}
+.gb button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.cars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-radius:16px}
+@media(max-width:900px){.gb{display:flex}.cars{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,86%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.cars::-webkit-scrollbar{display:none}.car{scroll-snap-align:start}}
+@media(min-width:620px) and (max-width:900px){.cars{grid-auto-columns:minmax(0,46%)}}
+.car{--rc:var(--aqua);position:relative;display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);transition:transform .35s var(--ease),border-color .3s}
+.car.r-s{--rc:var(--pink)}.car.r-o{--rc:var(--gold)}
+.car:hover{transform:translateY(-3px);border-color:var(--rc)}
+.cv{position:relative;height:100px;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#14403f,#0a2426)}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.cv .rl{position:absolute;left:10px;top:8px;font-size:13px;font-weight:800;color:var(--rc)}
+.car h4{font:800 26px/1.05 var(--disp);margin:2px 0 0}
+.car .cl{font-size:14px;color:var(--mute)}
+.spd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--dim)}
+.spd i{position:relative;height:6px;border-radius:3px;background:var(--bg3);overflow:hidden}
+.spd i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:3px;background:var(--rc);transform-origin:left;animation:barin 1.2s var(--ease) both}
+.spd b{font:800 19px/1 var(--disp);color:var(--ink)}
+.car .fs{margin-top:0}
+.car .ex{font-size:14px;color:var(--mute)}
+.trk{margin-top:auto;font-size:14px;padding:9px 12px;border-radius:10px;background:rgba(247,234,215,.05)}
+.trk b{font-weight:800}
+.k-none{--kc:var(--aqua)}.k-std{--kc:var(--gold)}.k-adv{--kc:var(--red)}.k-ns,.k-na{--kc:var(--mute)}
+.trk b{color:var(--kc)}
+.car.nope .cv svg{opacity:.3}.car.nope h4{color:var(--mute)}
+.moms{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.moms a,.moms span{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;background:rgba(247,234,215,.06);color:var(--ink);text-decoration:none;font-size:14px}
+.moms a:hover{background:rgba(247,234,215,.13)}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}
+.car:hover .wh{animation-duration:.45s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rd{animation:road 1.6s linear infinite}
+.car:hover .rd{animation-duration:.35s}
+@keyframes road{to{stroke-dashoffset:-48}}
+.bdy{animation:idle 1.3s ease-in-out infinite alternate}
+@keyframes idle{to{transform:translateY(1.2px)}}
+.ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.ladder li{position:relative;display:grid;gap:6px;align-content:start;padding:18px 18px 18px 62px;border-radius:16px;background:#0b2a2d;border:1px solid var(--line)}
+.ladder li::before{content:"";position:absolute;left:18px;top:18px;width:28px;height:28px;border-radius:50%;border:3px solid var(--kc);box-shadow:inset 0 0 0 5px #0b2a2d;background:var(--kc)}
+.ladder b{font:800 28px/1.05 var(--disp);color:var(--kc)}
+.ladder span{font-size:15px}
+
 /* sources */
 .sources{background:#051517;border-top:1px solid var(--line)}
 .srcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
@@ -424,6 +470,7 @@ footer.ft .wrap{display:grid;gap:8px}
    <a href="#strangers">Strangers</a>
    <a href="#boosts">Stat boosts</a>
    <a href="#money">Money</a>
+   <a href="#garage">Trackers</a>
    <a href="#endings">Endings</a>
    <a href="#sources">Sources</a>
   </nav>
@@ -537,6 +584,17 @@ footer.ft .wrap{display:grid;gap:8px}
  </div>
 </section>
 
+<section class="band" id="garage" aria-labelledby="ga-h" style="background:var(--bg);border-top:1px solid var(--line)">
+ <div class="wrap">
+  <div class="sh"><h2 id="ga-h">Trackers decide which cars you can keep</h2><p>Expensive cars, service vehicles and authority vehicles come with trackers built in. Check a car in the WAiNK app before you take it, then follow this ladder. Each chapter's garage panel only suggests cars you can deal with at that point in the story.</p></div>
+  <ol class="ladder">
+   <li class="k-none"><b>No tracker</b><span>Register it with Moses at Watkins Auto Parts, Port Gellhorn, from Chapter 2. The first registration is free; after that, a few thousand for basic cars and over $20,000 for high-end ones. Every registered car needs a garage slot.</span></li>
+   <li class="k-std"><b>Standard tracker</b><span>Pay 'n' Spray takes these from Chapter 3 (one guide reports a limit of three cars per in-game day), or sell them to Randy.</span></li>
+   <li class="k-adv"><b>Advanced tracker</b><span>High-end cars need the key cloner from Clonin' Keys, Makin' Gs just to start, and police find them fast. Pay 'n' Spray only takes them after Randy's Mamba GT job, per one guide. Never a Chapter 1 or 2 pick.</span></li>
+  </ol>
+ </div>
+</section>
+
 <section class="endings band" id="endings" aria-labelledby="en-h">
  <div class="wrap">
   <div class="sh"><h2 id="en-h">Eight endings from one office</h2><p>Everything branches from Protective Custody. Set your numbers and choices on the left; the tree lights the path you are on and names the ending it reaches.</p></div>
@@ -608,11 +666,18 @@ footer.ft .wrap{display:grid;gap:8px}
     <li><a href="https://beebom.com/gta-6-chapter-1-missable-items-activities/">Beebom: Chapter 1 missables</a></li>
     <li><a href="https://beebom.com/gta-6-donnies-lost-drugs-side-mission/">Beebom: Donnie's Lost Drugs</a></li>
    </ul></div>
+   <div><h3>Cars and trackers</h3><ul>
+    <li><a href="https://www.redbull.com/int-en/gta-6-best-early-game-cars-locations">Red Bull: best early-game cars and locations</a></li>
+    <li><a href="https://www.redbull.com/int-en/gta-6-fastest-cars-and-vehicles">Red Bull: fastest cars and vehicles</a> <span>speed ratings</span></li>
+    <li><a href="https://finalboss.io/gta-6-best-cars-by-class">FinalBoss: best cars by class</a></li>
+    <li><a href="https://mitchcactus.co/blog/gta-6/gta-6-best-early-vehicles-and-where-to-find-them/">Mitch Cactus: best early vehicles</a> <span>flags some of its own spawns as unverified</span></li>
+   </ul></div>
    <div><h3>Known disagreements</h3><ul>
     <li><span>Story count: KeenGamer and Dork count 91. Beebom counts 118 because it includes story tasks.</span></li>
     <li><span>Chapters 2 and 3 have the same missions in every guide but a slightly different order. KeenGamer's order is used.</span></li>
     <li><span>Chapter 5: some guides put Doggie Bag before VC Baby.</span></li>
     <li><span>Power Play: most guides say Lucia plays it; one says Jason.</span></li>
+    <li><span>Andrew Node's Thrax: Red Bull's table rates it 9.2, its text 9.3.</span></li>
    </ul></div>
   </div>
  </div>
@@ -691,7 +756,7 @@ const CH=[
  {t:"m",n:"Ambulance Chaser",w:"L",d:"Get rid of an ambulance.",dis:"Dork places this fifth in the chapter."},
  {t:"m",n:"Just Moved In",w:"L",at:"The Alpha store",d:"Stock up on supplies for the motel room."},
  {t:"m",n:"Girls' Trip",w:"L",by:"Vicki and Dunk",d:"A run for painkillers.",c:[["Defuse the Kolts, twice","No fight, Professional points for Lucia",1],["Provoke them","A fight",0]],u:"Dunk as a fence",tip:"If it stalls at the painkillers, phone Dunk."},
- {t:"m",n:"Moses",w:"L",by:"Moses",d:"Register a car of Lucia's own.",u:"Moses's stolen-car orders"},
+ {t:"m",n:"Moses",w:"L",by:"Moses",at:"Watkins Auto Parts, Port Gellhorn",d:"Register a car of Lucia's own.",u:"Moses's stolen-car orders and car registration",tip:"The first registration is free, so spend it on the car you would otherwise pay most for. This chapter's garage panel has three tracker-free picks."},
  {t:"m",n:"Daily Driver",w:"L",by:"Moses",d:"Steal an '82 Canis Crawler."},
  {t:"s",n:"Moses's car orders",w:"L",by:"Moses",go:"After Daily Driver",d:"Six Sultan deliveries, then a gift.",ps:["Steal Vehicles for Moses","Collect Moses' Gift"],dis:"FinalBoss describes Sultan deliveries; PowerPyx names the two parts. Probably the same content."},
  {t:"m",n:"Slam Dunk",w:"L",by:"Dunk",at:"The docks",d:"Trouble with the Kolts and a visit to Dr Bill.",c:[["Give Jason his medication","Relationship up",1],["Skip it","No gain",0]]},
@@ -753,7 +818,7 @@ const CH=[
 {id:"ch4",k:"Chapter 4",n:"Vice City, Baby",where:"Ocean Beach",lead:"Jason and Lucia",base:"Room 701, the Y Hotel, Ocean Beach",scene:"ocean",intro:"Money season. BuckMe Black raises the account limit to $2,000,000, Pilot Pete's deliveries and the vault jobs pay the most in the game, and Bad Driver! has to be cleared before Power Play.",items:[
  {t:"m",n:"Ocean Beach",w:"B",at:"The Y Hotel, Ocean Beach",d:"Move into room 701."},
  {t:"m",n:"Another Life",w:"L",u:"BuckMe Black, with a $2,000,000 limit"},
- {t:"m",n:"Company Cars",w:"B",at:"Status Auto Imports",r:"Free vehicles",tip:"Guides suggest the Pfister Comet S2 or the Canis Kamacho."},
+ {t:"m",n:"Company Cars",w:"B",at:"Status Auto Imports",r:"Free vehicles",tip:"Take the Pfister Comet S2 (speed 7.7) for the road, or the Canis Kamacho if you want a 4x4. See this chapter's garage panel."},
  {t:"m",n:"Lawyer Up",w:"B",by:"Abe Gonzalez",d:"Hire a lawyer. His fee is paid through BuckMe as a story task."},
  {t:"s",n:"Attend Eddie Acosta's Party",w:"B",by:"Eddie Acosta, by text",at:"Heathcliff Heights",go:"Opens with the Pool Day story task; go alone",r:"An NFT worth $50,000",c:[["Pay","",0],["Intimidate","",0],["Refuse","",0]],cq:"Dealing with Eddie",tip:"Pool Day also opens Pilot Pete's strand."},
  {t:"f",n:"Pilot Pete's deliveries",sd:"pete",w:"J",by:"Pilot Pete",at:"Sundown Private Airfield, Southpoint Airfield and other strips",go:"After Pool Day, as Jason",ps:["Passing the Torch","Backseat Pilot","Pete's Deliveries (Southpoint Airfield)","Pete's Deliveries (Avery Allen & Co.)","Deliver Packages"],r:"About $92,000, the KZ-59 and the Dodo",tip:"Recover the plane first. This is the biggest strand payout in the game.",cnt:1},
@@ -836,6 +901,35 @@ const END={
  unk:["Not documented yet","Guides have not said what happens if you stay together and escape below Hot Together. Expect Failed Escape or Jason Takes the Fall.","mid"]
 };
 
+/* ---------- data: garage picks (r: u daily, s fast, o off-road; trk: none, std, adv, ns not stated, na reward) ---------- */
+const CARS={
+ ch1:{note:"Registration only opens with Moses in Chapter 2, and guides list no garage you can buy here, so whatever you drive in the Keys is temporary.",picks:[
+  {r:"u",k:"sedan",rl:"Daily driver",no:1,n:"Nothing to keep yet",why:"No registration and no garage this chapter. Borrow whatever is parked near the job and don't get attached."},
+  {r:"s",k:"super",rl:"Fast",no:1,n:"Not yet",why:"High-end cars won't start without the key cloner from Chapter 3, and they carry trackers. Leave them parked."},
+  {r:"o",k:"bike",rl:"Off-road",n:"Dinka Enduro",cl:"Dirt bike",sp:3.9,how:"Ultimate Edition reward",at:"Handed to you in Chapter 1",trk:"na",tt:"A gift, not a theft; guides mention no tracker. Standard Edition players can skip this slot."}],
+  m:[["Just a Scratch: free repair, respray and the mod shop","ch1-just-a-scratch"],["Unwanted Attention: the red Imponte Phoenix from the Hamlet impound","ch1-unwanted-attention"]]},
+ ch2:{note:"Moses at Watkins Auto Parts only registers tracker-free cars, and your first registration is free. Nothing here is a high-end car, so there are no advanced trackers to worry about; still check each one in WAiNK before you pay.",picks:[
+  {r:"u",k:"sedan",rl:"Daily driver",n:"Emperor Sultan",cl:"Four-door sports saloon, four seats, four storage slots",how:"Free pick, parked by the shop. Finish Moses's car orders and he leaves a Custom Sultan in the garage beside his workshop.",at:"Corner just north of Watkins Auto Parts, Port Gellhorn",trk:"ns",tt:"Not stated. Check it in WAiNK; the man who registers cars is next door.",ex:"One guide says this spawn still needs checking."},
+  {r:"s",k:"coupe",rl:"Fast",n:"Vapid Firebug Dominator",cl:"Muscle car, rare variant",sp:6.5,how:"Locked inside a guarded Kolt hideout. Use the Slim Jim or break a window, and expect a fight.",at:"La Cascara Motel car park, western Port Gellhorn",reg:"$2,950",trk:"none",tt:"Moses registers it, so it is tracker-free.",ex:"No true supercar is safe yet. Bonus: an SMG on the fourth floor and cash in the safe."},
+  {r:"o",k:"truck",rl:"Off-road",n:"Vapid Caracara 4x4",cl:"Off-road pickup, special variant",how:"Take it from a Kolt compound guarded by about ten men. No lock and no alarm.",at:"Compound near June Warehouse, west of Delights Cabaret, Port Gellhorn",trk:"ns",tt:"Not stated. Check it in WAiNK before you register it.",ex:"Carries six bags. Modding it removes its special-variant status."}],
+  m:[["Moses: your first registration is free","ch2-moses"],["Daily Driver: the '82 Canis Crawler is a delivery for Moses","ch2-daily-driver"],["Moses's car orders end in a Custom Sultan","ch2-moses-s-car-orders"],["After Daily Driver the real estate app sells garage space, per one guide",""]]},
+ ch3:{note:"Clonin' Keys, Makin' Gs gives you the key cloner for high-end cars, Pay 'n' Spray now takes standard-tracker cars, and Randy buys to order. Advanced trackers stay a problem until Randy's Mamba GT job, per one guide.",picks:[
+  {r:"u",k:"truck",rl:"Workhorse",n:"Canis Gunrunner Kamacho",cl:"4x4 pickup with a factory winch",how:"A guarded Robbery Opportunity. The winch can drag out ATMs, handy for Yasmani's ATM jobs.",at:"Garage at Leonida Carrier Warehouse, south of Balsero, western Vice-Dale County, near the VCIA airport",reg:"$6,700",trk:"none",tt:"It can be registered, so there is no tracker to strip.",ex:"The warehouse safe code is 9256."},
+  {r:"s",k:"super",rl:"Supercar",n:"Pegassi Vitello",cl:"Supercar",sp:8.2,how:"One of Randy's targets. Start it with the key cloner.",at:"Garage near the entrance of the villa on Flamingo Parkway, Waning Sands",reg:"$43,750",trk:"ns",tt:"Level not given, and expensive cars carry one. Check WAiNK: standard goes to Pay 'n' Spray now, advanced waits for Randy's Mamba GT job.",ex:"Cheaper and tracker-free: the '97 Penumbra FF (speed 7.2) in a villa garage on central Vespucci Island. Disable the garage alarm first; $6,750 to register."},
+  {r:"o",k:"truck",rl:"Off-road",n:"AudaCity Sandking",cl:"Off-road truck",how:"Finish Papa Audacity's six stunt jobs.",at:"Reward at the end of his strand, Ocean Beach",trk:"na",tt:"A reward, not a theft; guides mention no tracker."}],
+  m:[["Car Service: the Schafter V12 is Raul's","ch3-car-service"],["Clonin' Keys, Makin' Gs: key cloner and Randy","ch3-clonin-keys-makin-gs"],["Randy's wish list ends with Collect the Tempesta","ch3-randy-s-wish-list"],["Yago's races pay out his race car","ch3-yago-s-street-races"]]},
+ ch4:{note:"Company Cars hands you a free car, and BuckMe Black makes the $70,000 Thrax registration easy to cover. This is where you build the garage you finish the game with.",picks:[
+  {r:"u",k:"coupe",rl:"Daily driver",n:"Pfister Comet S2",cl:"Sports car",sp:7.7,how:"Free in Company Cars. The Canis Kamacho is the other suggestion if you would rather have a 4x4.",at:"Status Auto Imports",trk:"na",tt:"Given by the dealership; guides mention no tracker.",ex:"FinalBoss lists no fixed street spawn, so the free pick is the easy way to own one."},
+  {r:"s",k:"super",rl:"Supercar",n:"Andrew Node's Truffade Thrax",cl:"Supercar, standout variant",sp:9.2,how:"Unlock the No Flusher activity: scan 10 of the 15 tags around Vice Beach, then use the hideout code on the note by the keypad. Taking it costs nothing.",at:"Andrew Node's mansion garage, Starfish Island",reg:"$70,000",trk:"ns",tt:"The standard Thrax has an advanced tracker; guides don't say about this one. If WAiNK shows advanced, finish Randy's Mamba GT job first.",ex:"The fastest car in the game, per Red Bull. Also on Starfish Island: the Principe Burnished Alvino superbike (speed 7.6) in the helmet-shaped mansion garage."},
+  {r:"o",k:"bike",rl:"Off-road",n:"Western Sandblasted Cliffhanger",cl:"Dirt bike, standout variant",sp:5.3,how:"Open the shipping container.",at:"Breakwater Quarry",trk:"ns",tt:"Not stated. Check it in WAiNK.",ex:"Guides don't say which chapter it first appears. Want four wheels instead? Take the Canis Kamacho in Company Cars."}],
+  m:[["Company Cars: free pick at Status Auto Imports","ch4-company-cars"],["Bad Driver!: spare Felipe for his Declasse '80 Impaler","ch4-bad-driver"]]},
+ ch5:{note:"Short and final. These are the last things worth grabbing before Protective Custody, plus one for after the credits.",picks:[
+  {r:"u",k:"jet",rl:"Wild card",n:"Hauners P-996 Lazer",cl:"Jet",how:"Steal it from a guarded base. One guide suggests flying in on a Buckingham Maverick taken from Sherwin Boatworks in Southwind.",at:"Mile Zero Air Station, far south-west",trk:"ns",tt:"Guides don't cover trackers on aircraft.",ex:"It is the same base you raid for a helicopter in Bird in the Hand."},
+  {r:"s",k:"super",rl:"Supercar",n:"'95 Grotti Cheetah",cl:"Classic supercar",how:"Ultimate Edition reward, after the Honest Abe story task.",at:"Underground parking beneath Pegassi Residences, Tequesta Retreat, Vice City",trk:"na",tt:"A reward; guides mention no tracker.",ex:"Standard Edition: the Thrax stays your fastest. After the credits, the Progen Emerus (speed 8.3) appears once every vehicle challenge is done."},
+  {r:"o",k:"truck",rl:"Off-road",n:"Mer-Can Outlaw",cl:"4x4",how:"Red Bull rates its off-road handling the best in the game.",at:"No location published yet",trk:"ns",tt:"Not stated."}],
+  m:[["Bird in the Hand: the helicopter comes from Mile Zero Air Station","ch5-bird-in-the-hand"]]}
+};
+
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
@@ -908,7 +1002,22 @@ const label=it=>TY[it.t]+(it.num?" · "+it.num+" of 91":"");
 const card=it=>{if(it.t==="g")return`<li class="gate${it.soft?" soft":""}" id="${it.id}"><div class="haz"></div><div class="gin"><p class="gk">${it.pnr?"Point of no return":"Before you go on"}</p><h3>${esc(it.n)}</h3><ul>${it.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></li>`;
  const key=[it.n,it.by,it.at,it.d,it.r,it.u,(it.ps||[]).join(" ")].filter(Boolean).join(" ").toLowerCase();
  return`<li class="it t-${it.t}${it.t!=="m"?" br":""}" id="${it.id}" data-k="${esc(key)}"><span class="dot" aria-hidden="true"></span><article class="cd"><header class="ch"><button class="chk" type="button" data-id="${it.id}" aria-pressed="false" aria-label="Mark ${esc(it.n)} done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tt"><p class="ty">${label(it)}</p><h3><button class="op" type="button" data-id="${it.id}" aria-haspopup="dialog">${esc(it.n)}</button></h3></div><span class="who w-${it.w}">${WHO[it.w]}</span></header>${body(it)}<div class="tgs">${tags(it)}</div><span class="stamp" aria-hidden="true">Done</span></article></li>`};
-$("#chapters").innerHTML=CH.map(ch=>{const n=ch.items.filter(x=>x.t!=="g").length,m=ch.items.filter(x=>x.t==="m").length;return`<section class="chap" id="${ch.id}" aria-labelledby="${ch.id}-h"><div class="card">${strip(ch.scene)}<div class="lb t"></div><div class="lb b"></div><div class="flare"></div><div class="cap">${ch.k!==ch.n?`<p class="ck">${ch.k}</p>`:""}<h2 id="${ch.id}-h">${esc(ch.n)}</h2><p class="cm">${esc(ch.where)} · ${esc(ch.lead)}${ch.base?" · base: "+esc(ch.base):""} · ${m} story, ${n-m} side</p><div class="cprog"><div class="bar"><i data-cp="${ch.id}"></i></div><span data-cpt="${ch.id}">0 of ${n}</span></div></div></div><p class="cintro">${esc(ch.intro)}</p><ol class="spine">${ch.items.map(card).join("")}</ol><p class="none" data-none="${ch.id}" hidden>Nothing in this chapter matches.</p></section>`}).join("");
+const TRKL={none:"No tracker",std:"Standard tracker",adv:"Advanced tracker",ns:"Tracker not stated",na:"Reward car"};
+const RC={u:"#46d6c8",s:"#ff4f8b",o:"#ffc65c"};
+const carSvg=(k,c)=>{const W=(x,y,r)=>`<g class="wh"><circle cx="${x}" cy="${y}" r="${r}" fill="#041214"/><circle cx="${x}" cy="${y}" r="${f1(r*.5)}" fill="none" stroke="${c}" stroke-width="2" opacity=".75"/><path d="M${f1(x-r*.5)},${y} h${f1(r)} M${x},${f1(y-r*.5)} v${f1(r)}" stroke="${c}" stroke-width="1.6" opacity=".75"/></g>`;
+ const B={sedan:["M18,70 L18,56 Q20,48 34,46 L66,44 L88,30 Q94,26 106,26 L148,26 Q160,26 168,34 L184,46 L208,49 Q222,51 222,61 L222,70 Z","M92,32 L106,31 L104,44 L74,45Z M112,31 L146,31 Q154,31 160,38 L166,44 L110,44Z",[[60,72,13],[182,72,13]],[216,56]],
+  coupe:["M14,70 L16,58 Q18,52 36,49 L78,45 Q100,30 126,30 Q156,31 178,44 L214,50 Q226,53 226,70 Z","M96,44 Q108,35 126,35 Q146,36 162,44Z",[[58,72,13],[188,72,13]],[220,56]],
+  super:["M12,70 L14,61 Q16,55 40,51 L92,45 Q114,31 142,31 Q172,33 194,45 L222,53 Q230,57 228,70 Z","M106,45 Q118,36 140,36 Q160,37 176,45Z",[[56,72,13],[192,72,13]],[224,59]],
+  truck:["M14,68 L14,46 Q14,40 22,40 L94,40 L108,20 Q110,16 118,16 L168,16 Q176,16 180,24 L188,40 L216,42 Q226,43 226,52 L226,68 Z","M114,22 L136,22 L136,38 L104,38Z M142,22 L170,22 Q174,22 176,26 L182,38 L142,38Z",[[60,70,16],[184,70,16]],[221,49]],
+  bike:["M96,46 Q120,34 148,40 L166,44 Q170,52 160,54 L112,56 Q100,56 96,46Z","",[[62,70,17],[182,70,17]],[178,44]],
+  jet:["M18,50 L168,42 Q202,42 228,50 Q202,58 168,58 L18,54Z M92,52 L58,84 L80,84 L132,54Z M24,50 L10,26 L26,26 L48,48Z","M184,45 Q200,45 210,49 L186,49Z",[],[226,50]]};
+ const b=B[k]||B.sedan;const frame=k==="bike"?`<path d="M62,70 L104,50 L150,50 L182,70 M104,50 L122,68 L150,50 M150,50 L164,32 L178,30" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`:"";
+ const road=k==="jet"?`<path class="rd" d="M0,30 H240 M0,72 H240" stroke="#f7ead7" stroke-opacity=".18" stroke-width="2" stroke-dasharray="20 28"/>`:`<path class="rd" d="M0,90 H240" stroke="#f7ead7" stroke-opacity=".28" stroke-width="2" stroke-dasharray="20 28"/>`;
+ return`<svg viewBox="0 0 240 96" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${road}<ellipse cx="120" cy="${k==="jet"?88:86}" rx="${k==="jet"?70:96}" ry="4" fill="#000" opacity=".35"/><g class="bdy">${frame}<path d="${b[0]}" fill="${c}"/>${b[1]?`<path d="${b[1]}" fill="#0a2426" opacity=".85"/>`:""}<path d="${b[0]}" fill="none" stroke="#fff4dc" stroke-opacity=".35" stroke-width="1.2"/><circle class="tw" cx="${b[3][0]}" cy="${b[3][1]}" r="3.2" fill="#fff4dc"/></g>${b[2].map(w=>W(w[0],w[1],w[2])).join("")}</svg>`};
+const carCard=p=>{const c=RC[p.r];if(p.no)return`<article class="car r-${p.r} nope"><div class="cv">${carSvg(p.k,c)}<span class="rl">${esc(p.rl)}</span></div><h4>${esc(p.n)}</h4><p class="ex">${esc(p.why)}</p></article>`;
+ return`<article class="car r-${p.r}"><div class="cv">${carSvg(p.k,c)}<span class="rl">${esc(p.rl)}</span></div><h4>${esc(p.n)}</h4><p class="cl">${esc(p.cl)}</p>${p.sp?`<div class="spd" aria-label="Speed ${p.sp} out of 10"><span>Speed</span><i style="--w:${p.sp*10}%"></i><b>${p.sp}</b></div>`:""}<dl class="fs">${field("How to get it",p.how)}${field("Where",p.at)}${field("Registration",p.reg)}</dl>${p.ex?`<p class="ex">${esc(p.ex)}</p>`:""}<p class="trk k-${p.trk}"><b>${TRKL[p.trk]}.</b> ${esc(p.tt)}</p></article>`};
+const garage=ch=>{const g=CARS[ch.id];if(!g)return"";return`<section class="gar" aria-labelledby="${ch.id}-gar"><div class="gh"><h3 id="${ch.id}-gar">Garage for ${esc(ch.k)}</h3><div class="gb"><button type="button" data-gs="-1" aria-label="Previous car">‹</button><button type="button" data-gs="1" aria-label="Next car">›</button></div></div><p class="gn">${esc(g.note)}</p><div class="cars" tabindex="0" aria-label="Car picks for ${esc(ch.k)}">${g.picks.map(carCard).join("")}</div><ul class="moms" aria-label="Car moments in ${esc(ch.k)}">${g.m.map(([t,id])=>id?`<li><a href="#${id}">${esc(t)}</a></li>`:`<li><span>${esc(t)}</span></li>`).join("")}</ul></section>`};
+$("#chapters").innerHTML=CH.map(ch=>{const n=ch.items.filter(x=>x.t!=="g").length,m=ch.items.filter(x=>x.t==="m").length;return`<section class="chap" id="${ch.id}" aria-labelledby="${ch.id}-h"><div class="card">${strip(ch.scene)}<div class="lb t"></div><div class="lb b"></div><div class="flare"></div><div class="cap">${ch.k!==ch.n?`<p class="ck">${ch.k}</p>`:""}<h2 id="${ch.id}-h">${esc(ch.n)}</h2><p class="cm">${esc(ch.where)} · ${esc(ch.lead)}${ch.base?" · base: "+esc(ch.base):""} · ${m} story, ${n-m} side</p><div class="cprog"><div class="bar"><i data-cp="${ch.id}"></i></div><span data-cpt="${ch.id}">0 of ${n}</span></div></div></div><p class="cintro">${esc(ch.intro)}</p>${garage(ch)}<ol class="spine">${ch.items.map(card).join("")}</ol><p class="none" data-none="${ch.id}" hidden>Nothing in this chapter matches.</p></section>`}).join("");
 $("#scene").innerHTML=heroScene();
 $("#fside").textContent=TRACK.filter(x=>x.t!=="m").length;
 
@@ -969,9 +1078,10 @@ if(H&&H.ready)H.ready(d=>start(d||{}));else start((H&&H.data)||{});
 if(H&&H.snapshot)H.snapshot(()=>S);
 
 /* events */
-document.addEventListener("click",e=>{const c=e.target.closest(".chk");if(c){toggle(c.dataset.id);return}const o=e.target.closest(".op");if(o){openD(o.dataset.id);return}if(e.target.closest("[data-close]"))closeD();const ch=e.target.closest(".chip");if(ch){S.f=ch.dataset.f;save();applyFilter()}});
+document.addEventListener("click",e=>{const gs=e.target.closest("[data-gs]");if(gs){const row=gs.closest(".gar").querySelector(".cars");row.scrollBy({left:+gs.dataset.gs*(row.querySelector(".car").offsetWidth+14),behavior:"smooth"});return}const c=e.target.closest(".chk");if(c){toggle(c.dataset.id);return}const o=e.target.closest(".op");if(o){openD(o.dataset.id);return}if(e.target.closest("[data-close]"))closeD();const ch=e.target.closest(".chip");if(ch){S.f=ch.dataset.f;save();applyFilter()}});
 $("#dprev").addEventListener("click",()=>step(-1));$("#dnext").addEventListener("click",()=>step(1));$("#ddone").addEventListener("click",()=>{if(cur)toggle(cur.id)});
 document.addEventListener("keydown",e=>{if(dlg.hidden)return;if(e.key==="Escape")closeD();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);else if(e.key==="Tab"){const f=$$("#dlg button:not([disabled])");const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+document.addEventListener("keydown",e=>{const r=e.target.closest&&e.target.closest(".cars");if(!r||!dlg.hidden||(e.key!=="ArrowRight"&&e.key!=="ArrowLeft"))return;e.preventDefault();r.scrollBy({left:(e.key==="ArrowRight"?1:-1)*(r.querySelector(".car").offsetWidth+14),behavior:"smooth"})});
 $("#q").addEventListener("input",e=>{S.q=e.target.value;save();applyFilter()});
 $("#hide").addEventListener("change",e=>{S.hide=e.target.checked;save();applyFilter()});
 $("#planner").addEventListener("input",e=>{const k=e.target.id.slice(2);if(P.includes(k)){S.p[k]=e.target.value;save();plan()}});
@@ -980,7 +1090,7 @@ document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.c
 
 /* active nav */
 const navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));const a=document.querySelector(`#nav a[href="#${en.target.id}"]`);if(a&&a.scrollIntoView&&window.innerWidth<1100){const nav=$("#nav");nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:"smooth"})}}})},{rootMargin:"-45% 0px -50% 0px"});
-["math","prologue","ch1","ch2","ch3","ch4","ch5","strangers","boosts","money","endings","sources"].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
+["math","prologue","ch1","ch2","ch3","ch4","ch5","strangers","boosts","money","garage","endings","sources"].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
 
 /* grain texture */
 try{const cv=document.createElement("canvas");cv.width=cv.height=140;const x=cv.getContext("2d"),im=x.createImageData(140,140);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);$("#grain").style.backgroundImage=`url(${cv.toDataURL()})`}catch(e){$("#grain").remove()}
