@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leonida Runbook</title>
+<meta name="claude:search" content="An unofficial, cinematic route guide to Grand Theft Auto VI. It lists all 91 story missions in order, with every side job, Strangers and Freaks strand and stat boost placed where it first unlocks, and each entry shows who gives it, where to go, what triggers it, rewards, choices and missables. You can tick missions off as you play, open any entry as a full-screen dossier, and use an ending planner that walks the finale's branching tree. Similar to a game wiki walkthrough or a 100% completion checklist, set against illustrated sunset scenes of the Florida-style Keys and city.">
+<meta name="description" content="Unofficial GTA VI route guide: all 91 story missions in order, with every side job, Strangers and Freaks strand and stat boost placed where it unlocks, plus an ending planner.">
+<meta name="theme-color" content="#061b1e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#061b1e;--bg2:#0b2a2d;--bg3:#12383b;--ink:#f7ead7;--mute:#b3c7c1;--dim:#86a29c;--line:rgba(247,234,215,.13);--sun:#ff7a4d;--pink:#ff4f8b;--aqua:#46d6c8;--gold:#ffc65c;--red:#ff5148;--disp:"Big Shoulders Display","Big Shoulders","Arial Narrow",Impact,sans-serif;--body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--ind:clamp(16px,4vw,48px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:128px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--aqua);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;margin:0;font-weight:800;letter-spacing:.005em}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* intro title sequence */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+#intro .h{position:absolute;left:0;right:0;height:50.5%;background:#020c0d;transition:transform 1s cubic-bezier(.75,0,.2,1)}
+#intro .h.t{top:0}#intro .h.b{bottom:0}
+#intro .ic{position:relative;text-align:center;padding:0 24px;transition:opacity .5s}
+#intro .l1{color:var(--dim);font-size:15px;opacity:0;animation:fadeUp .8s .2s var(--ease) forwards}
+#intro .l2{font:900 clamp(44px,9vw,52px)/1 var(--disp);margin:14px 0;opacity:0;animation:track 1.6s .45s var(--ease) forwards}
+#intro .l3{color:var(--mute);font-size:15px;opacity:0;animation:fadeUp .8s 1.3s var(--ease) forwards}
+#intro .fl{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#ff9a6b 30%,#fff4dc 50%,#ff9a6b 70%,transparent);transform:scaleX(0);opacity:0}
+#intro.go .h.t{transform:translateY(-101%)}#intro.go .h.b{transform:translateY(101%)}
+#intro.go .ic{opacity:0}
+#intro.go .fl{animation:flare 1.1s var(--ease) forwards}
+#intro.gone{display:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes track{from{opacity:0;letter-spacing:.42em}to{opacity:1;letter-spacing:.01em}}
+@keyframes flare{0%{transform:scaleX(0);opacity:1}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1.2);opacity:0}}
+
+/* grain */
+.grain{position:fixed;inset:-50%;z-index:150;pointer-events:none;opacity:.07;animation:grain 1s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+
+/* HUD */
+.hud{position:sticky;top:0;z-index:60;background:rgba(5,22,24,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hud .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 24px/1 var(--disp);flex:none}
+.brand svg{width:30px;height:30px}
+.hud nav{display:flex;gap:2px;flex:1 1 400px;order:3;scrollbar-width:none}
+.hud nav::-webkit-scrollbar{display:none}
+.hud nav a{padding:10px 12px;border-radius:999px;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background .3s,color .3s}
+.hud nav a:hover{color:var(--ink)}
+.hud nav a.on{color:#061b1e;background:var(--ink)}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none;order:2}
+.prog svg{width:44px;height:44px;transform:rotate(-90deg)}
+.prog circle{fill:none;stroke-width:4}
+.prog .bgc{stroke:var(--line)}
+.prog .fgc{stroke:var(--sun);stroke-linecap:round;transition:stroke-dashoffset .8s var(--ease)}
+.prog b{font:800 22px/1 var(--disp)}
+.prog span{display:block;font-size:13px;color:var(--dim);line-height:1.2}
+@media(min-width:1100px){.hud nav{order:2;flex:1 1 auto;justify-content:center}.prog{order:3;margin-left:0}}
+
+/* hero */
+.hero{position:relative;min-height:clamp(520px,74vh,780px);display:grid;align-items:end;overflow:hidden;isolation:isolate;background:linear-gradient(#06262a,#134c4d 45%,#ff8a55 66%,#0e3b3d 67%,#04191b)}
+.hero .scene{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,20,22,.92) 0%,rgba(4,20,22,.62) 38%,rgba(4,20,22,0) 68%),linear-gradient(0deg,rgba(4,20,22,.95) 0%,rgba(4,20,22,0) 42%)}
+.hero .copy{max-width:1240px;width:100%;margin:0 auto;padding:clamp(80px,12vh,140px) max(5vw,16px) clamp(28px,5vw,56px)}
+.hero .k{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:12px}
+.hero h1{font-size:clamp(44px,7vw,52px);font-weight:900;max-width:14ch}
+.hero .lede{font-size:17px;max-width:54ch;margin-top:14px;color:#efe2cf}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:rgba(247,234,215,.06);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px);background:rgba(247,234,215,.12)}
+.btn.pri{background:var(--sun);border-color:var(--sun);color:#1d0b04}
+.btn.pri:hover{background:#ff906a}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:2px;margin-top:clamp(28px,5vw,48px);border-radius:16px;overflow:hidden;max-width:880px}
+.figs div{background:rgba(5,22,24,.72);padding:14px 18px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.figs b{display:block;font:900 44px/1 var(--disp);color:var(--ink)}
+.figs b.ac{color:var(--sun)}
+.figs span{font-size:14px;color:var(--mute)}
+.reveal>*{animation:rise 1s var(--ease) both}
+.reveal>*:nth-child(2){animation-delay:.08s}.reveal>*:nth-child(3){animation-delay:.16s}.reveal>*:nth-child(4){animation-delay:.24s}.reveal>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{transform:translateY(26px)}to{transform:none}}
+
+/* scene animation */
+.sun{animation:sink 30s ease-in-out infinite alternate}
+@keyframes sink{to{transform:translateY(16px)}}
+.cloud{animation:drift 70s linear infinite alternate}
+.cloud.s{animation-duration:110s}
+@keyframes drift{to{transform:translateX(-120px)}}
+.shim{transform-box:fill-box;transform-origin:center;animation:shim 3.6s ease-in-out infinite}
+@keyframes shim{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.55);opacity:.4}}
+.sway{transform-box:view-box;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.6deg)}}
+.bird{animation:fly 40s linear infinite}
+@keyframes fly{from{transform:translate(0,0)}to{transform:translate(-700px,-60px)}}
+.wing{transform-box:fill-box;transform-origin:center;animation:flap .9s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.4)}}
+.tw{animation:tw 5s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.95}50%{opacity:.2}}
+.bob{animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(4px) rotate(1deg)}}
+.beam{transform-box:view-box;animation:beam 9s ease-in-out infinite alternate}
+@keyframes beam{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.blink{animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* section heads */
+.sh{display:grid;gap:10px;margin-bottom:clamp(20px,3vw,32px);max-width:70ch}
+.sh h2{font-size:clamp(34px,5vw,48px)}
+.sh p{color:var(--mute);font-size:17px}
+
+/* ending math dials */
+.dials{background:#0a2326;border-block:1px solid var(--line)}
+.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.dial{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px}
+.dial h3{font-size:30px}
+.dial .dx{margin-top:6px;color:var(--mute);font-size:15px}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:16px 0}
+.scale i{display:block;height:10px;border-radius:5px;background:var(--bg3)}
+.scale i.on{background:linear-gradient(90deg,var(--sun),var(--pink))}
+.scale+.sl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;font-size:13px;color:var(--dim);margin-top:-10px;margin-bottom:14px}
+.scale+.sl span:last-child{color:var(--gold);font-weight:700}
+.dial ul{margin:0;padding-left:18px;color:var(--ink);font-size:15px}
+.dial li{margin:4px 0}
+.dial .big{font:900 44px/1 var(--disp);color:var(--gold);margin-top:14px}
+
+/* route controls */
+.ctl{position:sticky;top:61px;z-index:40;background:rgba(6,27,30,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.ctl .in{max-width:1240px;margin:0 auto;display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex:1 1 520px;scrollbar-width:none;padding-block:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-weight:700;font-size:14px;cursor:pointer;transition:all .25s var(--ease)}
+.chip:hover{color:var(--ink);border-color:rgba(247,234,215,.3)}
+.chip[aria-pressed=true]{background:var(--ink);color:#061b1e;border-color:var(--ink)}
+.srch{position:relative;flex:1 1 220px;max-width:340px}
+.srch input{width:100%;min-height:44px;padding:10px 14px 10px 40px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);font-size:16px}
+.srch svg{position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;stroke:var(--dim);fill:none;stroke-width:2}
+.tgl{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);cursor:pointer;min-height:44px}
+.tgl input{width:20px;height:20px;accent-color:var(--sun)}
+@media(max-width:700px){.ctl{position:static}html{scroll-padding-top:124px}}
+
+/* chapter title cards */
+.chap{padding-top:clamp(40px,6vw,72px)}
+.card{position:relative;border-radius:22px;overflow:hidden;min-height:clamp(230px,30vw,320px);display:grid;align-items:end;isolation:isolate;view-timeline-name:--card}
+.card svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(3,14,16,.94) 0%,rgba(3,14,16,.35) 55%,rgba(3,14,16,0) 80%)}
+.card .lb{position:absolute;left:0;right:0;height:0;background:#020a0b;z-index:2;pointer-events:none}
+.card .lb.t{top:0}.card .lb.b{bottom:0}
+.card .cap{padding:clamp(18px,3vw,32px);display:grid;gap:8px}
+.card .ck{font-weight:700;color:var(--gold);font-size:15px}
+.card h2{font-size:clamp(40px,6vw,52px);font-weight:900}
+.card .cm{color:#e9dcc8;font-size:15px}
+.cprog{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:14px;color:var(--mute)}
+.cprog .bar{flex:0 1 260px;height:6px;border-radius:3px;background:rgba(247,234,215,.16);overflow:hidden}
+.cprog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--pink));transition:width .8s var(--ease)}
+.card .flare{position:absolute;top:-20%;bottom:-20%;width:30%;left:-40%;z-index:1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,214,170,.13),transparent);animation:sweep 9s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(0)}100%{transform:translateX(560%)}}
+.cintro{max-width:70ch;color:var(--mute);font-size:17px;margin:18px 0 26px}
+@supports (animation-timeline:view()){
+ .card .lb{animation:lbx linear both;animation-timeline:--card;animation-range:entry 10% cover 50%}
+ .card .p1{animation:px1 linear both;animation-timeline:--card}
+ .card .p2{animation:px2 linear both;animation-timeline:--card}
+ .card .p3{animation:px3 linear both;animation-timeline:--card}
+ .spine::after{animation:fill linear both;animation-timeline:--sp;animation-range:entry 0% exit 0%}
+ .it .cd{animation:slide linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ .it .dot{animation:pop linear both;animation-timeline:view();animation-range:entry 20% entry 80%}
+}
+@keyframes lbx{from{height:0}to{height:11%}}
+@keyframes px1{from{transform:translateX(18px)}to{transform:translateX(-18px)}}
+@keyframes px2{from{transform:translateX(44px)}to{transform:translateX(-44px)}}
+@keyframes px3{from{transform:translateX(90px)}to{transform:translateX(-90px)}}
+@keyframes fill{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes slide{from{transform:translateX(-26px)}to{transform:none}}
+@keyframes pop{from{transform:scale(.2)}to{transform:none}}
+
+/* route spine */
+.spine{list-style:none;margin:0;padding:0 0 0 34px;position:relative;view-timeline-name:--sp}
+.spine::before,.spine::after{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:var(--line);border-radius:2px}
+.spine::after{background:linear-gradient(var(--sun),var(--pink));transform-origin:top;transform:scaleY(1)}
+.it{position:relative;margin:0 0 14px}
+.it[hidden],.gate[hidden]{display:none}
+.it .dot{position:absolute;left:-29px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--sun);z-index:2;transition:background .3s}
+.it.done .dot{background:var(--sun)}
+.it.br{margin-left:var(--ind)}
+.it.br::before{content:"";position:absolute;left:calc(-21px - var(--ind));top:-10px;width:calc(17px + var(--ind));height:42px;border-left:2px solid rgba(70,214,200,.55);border-bottom:2px solid rgba(70,214,200,.55);border-bottom-left-radius:18px;z-index:1}
+.it.br .dot{left:-9px;top:26px;width:12px;height:12px;border-radius:3px;transform:rotate(45deg);border:2px solid var(--aqua);animation:none}
+.it.br.done .dot{background:var(--aqua)}
+.it.t-f .dot{border-color:var(--pink)}.it.t-f.done .dot{background:var(--pink)}
+.it.t-b .dot{border-color:var(--gold)}.it.t-b.done .dot{background:var(--gold)}
+.it.t-f::before{border-color:rgba(255,79,139,.55)}.it.t-b::before{border-color:rgba(255,198,92,.55)}
+.cd{position:relative;overflow:hidden;background:linear-gradient(180deg,#0c2c2f,#092326);border:1px solid var(--line);border-radius:16px;padding:16px 18px 14px;transition:border-color .3s,transform .35s var(--ease),opacity .4s}
+.cd:hover{border-color:rgba(247,234,215,.28)}
+.cd::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,-600px) var(--my,-600px),rgba(255,198,92,.09),transparent 45%)}
+.it.done .cd{opacity:.6}
+.ch{display:flex;gap:12px;align-items:flex-start}
+.chk{flex:none;width:44px;height:44px;border-radius:12px;border:2px solid rgba(247,234,215,.28);background:transparent;cursor:pointer;display:grid;place-items:center;transition:all .25s var(--ease)}
+.chk:hover{border-color:var(--sun)}
+.chk svg{width:22px;height:22px;fill:none;stroke:#1d0b04;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .35s .05s var(--ease)}
+.chk[aria-pressed=true]{background:var(--sun);border-color:var(--sun)}
+.chk[aria-pressed=true] svg{stroke-dashoffset:0}
+.tt{flex:1}
+.ty{font-size:13px;color:var(--dim);font-weight:600}
+.t-m .ty{color:var(--sun)}.t-f .ty{color:var(--pink)}.t-b .ty{color:var(--gold)}.t-s .ty,.t-k .ty{color:var(--aqua)}
+.op{all:unset;cursor:pointer;font:800 26px/1.05 var(--disp);color:var(--ink);transition:color .2s}
+.br .op{font-size:23px}
+.op:hover{color:var(--gold)}
+.op:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.it.done .op{text-decoration:line-through;text-decoration-color:var(--sun);text-decoration-thickness:2px}
+.who{flex:none;font-size:13px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.w-J{color:var(--aqua)}.w-L{color:var(--pink)}.w-B{color:var(--gold)}
+.ds{margin-top:10px;font-size:16px;color:#e9dcc8;max-width:72ch}
+.fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px 20px;margin:12px 0 0}
+.fs dt{font-size:13px;color:var(--dim);font-weight:600}
+.fs dd{margin:0;font-size:15px}
+.parts{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none;counter-reset:p}
+.parts li{font-size:14px;padding:5px 10px;border-radius:8px;background:rgba(247,234,215,.06);counter-increment:p}
+.parts li::before{content:counter(p) "  ";color:var(--dim);font-weight:700}
+.fork{margin-top:14px;padding-left:16px;border-left:2px solid rgba(255,198,92,.5)}
+.fork .fk{font-size:13px;color:var(--gold);font-weight:700;margin-bottom:6px}
+.fork ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fork li{position:relative;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 12px;border-radius:10px;background:rgba(247,234,215,.04)}
+.fork li::before{content:"";position:absolute;left:-18px;top:50%;width:14px;height:2px;background:rgba(255,198,92,.5)}
+.fork .o{font-weight:700;font-size:15px}
+.fork .e{color:var(--mute);font-size:14px}
+.fork li.best{background:rgba(255,198,92,.1);box-shadow:inset 0 0 0 1px rgba(255,198,92,.45)}
+.fork li.best::before{background:var(--gold)}
+.pill{font-size:13px;font-weight:800;color:#2a1a00;background:var(--gold);padding:2px 9px;border-radius:999px}
+.nt{margin-top:10px;font-size:15px;color:#e3d6c2;padding:8px 12px;border-radius:10px;background:rgba(247,234,215,.04)}
+.nt b{font-weight:800}
+.nt.ms{background:rgba(255,81,72,.1);color:#ffd4cf}.nt.ms b{color:var(--red)}
+.nt.why b{color:var(--aqua)}.nt.tip b{color:var(--gold)}
+.nt.dis{background:transparent;border:1px dashed rgba(247,234,215,.22);color:var(--mute)}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tgs:empty{display:none}
+.tg{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(247,234,215,.07);color:var(--mute)}
+.tg.ms{background:rgba(255,81,72,.16);color:#ffb3ab}.tg.cnt{background:rgba(255,79,139,.16);color:#ffb0cb}.tg.tm{background:rgba(255,122,77,.18);color:#ffc0a6}.tg.ch{background:rgba(255,198,92,.14);color:var(--gold)}.tg.bo{background:rgba(255,198,92,.14);color:var(--gold)}
+.stamp{position:absolute;right:16px;bottom:12px;font:900 30px/1 var(--disp);color:var(--sun);border:3px solid var(--sun);border-radius:8px;padding:2px 10px;transform:rotate(-8deg);opacity:0;pointer-events:none}
+.it.done .stamp{opacity:.85}
+.it.stampin .stamp{animation:stamp .5s var(--ease)}
+@keyframes stamp{from{transform:rotate(-8deg) scale(2.2);opacity:0}60%{opacity:1}to{transform:rotate(-8deg) scale(1);opacity:.85}}
+.none{color:var(--dim);padding:14px 0}
+
+/* gates */
+.gate{list-style:none;position:relative;margin:24px 0 24px -34px;border-radius:16px;overflow:hidden;background:#1a0d0c;border:1px solid rgba(255,81,72,.35)}
+.gate .haz{height:12px;background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#2a0c0b 14px 28px);background-size:39.6px 39.6px;animation:haz 1.6s linear infinite}
+@keyframes haz{to{background-position:39.6px 0}}
+.gate.soft{background:#0e2426;border-color:rgba(70,214,200,.35)}
+.gate.soft .haz{background-image:repeating-linear-gradient(-45deg,var(--aqua) 0 14px,#062224 14px 28px)}
+.gin{padding:16px 20px 18px}
+.gk{font-weight:800;color:var(--red);font-size:15px}
+.gate.soft .gk{color:var(--aqua)}
+.gin h3{font-size:30px;margin:4px 0 10px}
+.gin ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.gin li{font-size:15px}
+
+/* boards */
+.board{background:#081f22;border-top:1px solid var(--line)}
+.trophy{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-bottom:24px}
+@media(min-width:820px){.trophy{grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center}}
+.tbig{font:900 52px/1 var(--disp)}
+.tbig small{font-size:24px;color:var(--mute)}
+.segs{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+.segs i{height:14px;border-radius:4px;background:var(--bg3);transition:background .5s}
+.segs i.on{background:var(--pink)}
+.segs i:nth-child(9){outline:1px dashed rgba(247,234,215,.3);outline-offset:-1px}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px}
+.sc{display:grid;gap:6px;padding:18px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),border-color .3s}
+.sc:hover{transform:translateY(-3px);border-color:rgba(255,79,139,.5)}
+.sc h3{font-size:26px}
+.sc .m{font-size:14px;color:var(--mute)}
+.sc .st{justify-self:start;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--bg3);color:var(--mute)}
+.sc .st.ip{background:rgba(255,198,92,.16);color:var(--gold)}
+.sc .st.dn{background:var(--pink);color:#2a0612}
+.also{margin-top:22px;color:var(--mute);font-size:15px;max-width:80ch}
+.also b{color:var(--ink)}
+.bt{display:grid;gap:8px}
+.br2{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1.6fr) auto;gap:6px 16px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.br2 b{font:800 22px/1.05 var(--disp)}
+.br2 .pp{display:flex;gap:4px}
+.br2 .pp i{font-style:normal;font-size:13px;font-weight:800;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;background:var(--bg3);color:var(--dim)}
+.br2 .pp i.h{background:rgba(255,81,72,.2);color:#ffb3ab}.br2 .pp i.s{background:rgba(70,214,200,.18);color:var(--aqua)}.br2 .pp i.f{background:rgba(255,198,92,.18);color:var(--gold)}
+.br2 .wh{font-size:14px;color:var(--mute)}
+.br2 .st{font-size:13px;font-weight:800;color:var(--dim)}
+.br2 .st.dn{color:var(--gold)}
+@media(max-width:700px){.br2{grid-template-columns:minmax(0,1fr) auto}.br2 .wh{grid-column:1/-1}}
+
+/* money */
+.money{background:var(--bg)}
+.mg{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.mg{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.bars{display:grid;gap:10px}
+.bar2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px;text-decoration:none;color:var(--ink)}
+.bar2 .tr{grid-column:1/-1;height:12px;border-radius:6px;background:var(--bg3);overflow:hidden}
+.bar2 .tr i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sun),var(--gold));transform-origin:left;animation:barin 1.4s var(--ease) both}
+.bar2.skip .tr i{background:repeating-linear-gradient(-45deg,rgba(247,234,215,.25) 0 6px,transparent 6px 12px)}
+.bar2 b{font-weight:800}
+@keyframes barin{from{transform:scaleX(0)}}
+.mtot{font:900 52px/1 var(--disp);color:var(--gold)}
+.costs{display:grid;gap:10px;margin-top:16px}
+.cost{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:12px;background:#0b2a2d;font-size:15px}
+.cost b{font-weight:800;color:var(--sun);white-space:nowrap}
+
+/* endings */
+.endings{background:#081a1d;border-top:1px solid var(--line)}
+.eg{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+@media(min-width:980px){.eg{grid-template-columns:minmax(0,360px) minmax(0,1fr)}}
+.planner{display:grid;gap:14px;align-content:start;padding:20px;border-radius:18px;background:var(--bg);border:1px solid var(--line)}
+.planner label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--mute)}
+.planner select{min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink)}
+.planner input[type=range]{width:100%;accent-color:var(--gold);min-height:32px}
+.planner output{font:800 26px/1 var(--disp);color:var(--gold)}
+.res{padding:20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#12383b,#0b2a2d);position:relative;overflow:hidden;margin-bottom:18px}
+.res .rk{font-size:14px;font-weight:700;color:var(--mute)}
+.res h3{font-size:clamp(36px,5vw,48px);margin:6px 0}
+.res p{color:#e9dcc8;max-width:60ch}
+.res.best{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.res.bad h3{color:#ffb3ab}
+.res.pulse{animation:pulse .7s var(--ease)}
+@keyframes pulse{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
+.tree{list-style:none;margin:0;padding:0;font-size:15px}
+.tree ul{list-style:none;margin:0;padding-left:22px}
+.tree li{position:relative;padding:5px 0 5px 18px}
+.tree li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line)}
+.tree li:last-child::before{bottom:auto;height:22px}
+.tree li::after{content:"";position:absolute;left:0;top:21px;width:14px;height:2px;background:var(--line)}
+.tree>li{padding-left:0}.tree>li::before,.tree>li::after{display:none}
+.nd,.end{display:inline-flex;flex-direction:column;padding:7px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);transition:all .45s var(--ease)}
+.nd small,.end small{font-size:13px;color:var(--dim)}
+.end{font-weight:800}
+.end.best{border-color:rgba(255,198,92,.5)}
+.tree li.on>.nd,.tree li.on>.end{background:rgba(255,122,77,.16);border-color:var(--sun);color:#fff}
+.tree li.on>.end{background:rgba(255,198,92,.2);border-color:var(--gold);transform:translateX(4px)}
+.tree li.on::before,.tree li.on::after{background:var(--sun)}
+.tree li.on:last-child::before{height:22px}
+.check{margin-top:18px;display:grid;gap:6px;padding:0;list-style:none}
+.check li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+.check li::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--gold);transform:translateY(-1px)}
+.enote{margin-top:16px;font-size:15px;color:var(--mute);max-width:80ch}
+
+/* sources */
+.sources{background:#051517;border-top:1px solid var(--line)}
+.srcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.srcg h3{font-size:28px;margin-bottom:10px}
+.srcg ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:15px}
+.srcg li span{color:var(--mute)}
+footer.ft{padding:28px max(5vw,16px) 40px;background:#031012;color:var(--dim);font-size:14px}
+footer.ft .wrap{display:grid;gap:8px}
+
+/* dossier dialog */
+.dlg{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:clamp(0px,3vw,40px)}
+.dlg[hidden]{display:none}
+.dlg .bk{position:absolute;inset:0;background:rgba(1,8,9,.82);animation:fade .4s both}
+.dlg .lbt,.dlg .lbb{position:absolute;left:0;right:0;height:7vh;background:#000;z-index:2;animation:lbin .6s var(--ease) both}
+.dlg .lbt{top:0}.dlg .lbb{bottom:0;animation-name:lbin2}
+@keyframes lbin{from{transform:translateY(-100%)}}
+@keyframes lbin2{from{transform:translateY(100%)}}
+@keyframes fade{from{opacity:0}}
+.dlg .pn{position:relative;z-index:3;width:min(920px,100%);max-height:min(86vh,100%);overflow:auto;border-radius:22px;background:var(--bg);border:1px solid rgba(247,234,215,.2);box-shadow:0 30px 90px rgba(0,0,0,.6);animation:pnin .6s .08s var(--ease) both}
+@keyframes pnin{from{transform:translateY(30px) scale(.96);opacity:0}}
+.dlg .hdr{position:relative;min-height:190px;display:grid;align-items:end;overflow:hidden;isolation:isolate}
+.dlg .hdr svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.dlg .hdr::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 4%,rgba(6,27,30,.3) 70%)}
+.dlg .hdr .scan{position:absolute;left:0;right:0;height:40%;top:-40%;z-index:0;background:linear-gradient(180deg,transparent,rgba(255,214,170,.18),transparent);animation:scan 1.2s .3s var(--ease) both}
+@keyframes scan{to{transform:translateY(360%)}}
+.dlg .ht{padding:20px clamp(18px,4vw,32px) 8px;display:grid;gap:6px}
+.dlg .ht .ty{font-size:14px}
+.dlg h2{font-size:clamp(40px,7vw,52px);font-weight:900}
+.dlg .bd{padding:6px clamp(18px,4vw,32px) 22px}
+.dlg .bd>*{animation:fadeUp .5s var(--ease) both}
+.dlg .bd>*:nth-child(2){animation-delay:.06s}.dlg .bd>*:nth-child(3){animation-delay:.12s}.dlg .bd>*:nth-child(4){animation-delay:.18s}.dlg .bd>*:nth-child(n+5){animation-delay:.24s}
+.dlg .ds{font-size:17px}
+.dlg .fs dd{font-size:16px}
+.dlg .nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;padding:14px clamp(18px,4vw,32px) 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
+.dlg .nav .btn{min-height:44px;justify-content:center;text-align:center;padding:8px 14px;overflow:hidden}.dlg .nav .btn>span{display:block;max-width:100%}#dprevn,#dnextn{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dlg .nav .btn:disabled{opacity:.35;cursor:default;transform:none}
+.dlg .nav .nx{font-size:13px;color:var(--dim);display:block;font-weight:600}
+.dlg .x{position:absolute;top:12px;right:12px;z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid rgba(247,234,215,.3);background:rgba(3,14,16,.7);color:var(--ink);font-size:22px;cursor:pointer}
+.dlg .rt{margin-top:16px;font-size:14px;color:var(--dim)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;z-index:130;transform:translate(-50%,140%);display:flex;gap:14px;align-items:center;padding:12px 20px 12px 14px;border-radius:14px;background:#0f3033;border:1px solid rgba(255,122,77,.5);box-shadow:0 18px 50px rgba(0,0,0,.5);transition:transform .5s var(--ease);max-width:calc(100% - 32px)}
+.toast.show{transform:translate(-50%,0)}
+.toast i{flex:none;width:36px;height:36px;border-radius:10px;background:var(--sun);display:grid;place-items:center}
+.toast i svg{width:20px;height:20px;fill:none;stroke:#1d0b04;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.toast b{display:block;font:800 20px/1.1 var(--disp)}
+.toast span{font-size:14px;color:var(--mute)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}#intro{display:none}.grain{display:none}}
+@media(max-width:600px){.dlg{padding:0}.dlg .pn{max-height:100%;height:100%;border-radius:0}.dlg .lbt,.dlg .lbb{display:none}.gate{margin-left:-34px}.ch{gap:10px}.op{font-size:23px}.who{font-size:13px;padding:4px 8px}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+ <div class="h t"></div><div class="h b"></div><div class="fl"></div>
+ <div class="ic">
+  <p class="l1">An unofficial route guide to Grand Theft Auto VI</p>
+  <p class="l2">Leonida Runbook</p>
+  <p class="l3">91 story missions, every job between them, 8 endings</p>
+ </div>
+</div>
+<div class="grain" id="grain" aria-hidden="true"></div>
+
+<header class="hud">
+ <div class="in">
+  <a class="brand" href="#top" aria-label="Leonida Runbook, back to top">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff7a4d"/></linearGradient></defs><circle cx="16" cy="17" r="11" fill="url(#bm)"/><rect x="2" y="17" width="28" height="13" rx="2" fill="#061b1e"/><rect x="7" y="20" width="18" height="2" rx="1" fill="#ff9a6b"/><rect x="10" y="24" width="12" height="2" rx="1" fill="#ff9a6b" opacity=".6"/></svg>
+   Leonida Runbook
+  </a>
+  <nav class="scroll" id="nav" aria-label="Sections">
+   <a href="#math">Ending math</a>
+   <a href="#prologue">Prologue</a>
+   <a href="#ch1">Chapter 1</a>
+   <a href="#ch2">Chapter 2</a>
+   <a href="#ch3">Chapter 3</a>
+   <a href="#ch4">Chapter 4</a>
+   <a href="#ch5">Chapter 5</a>
+   <a href="#strangers">Strangers</a>
+   <a href="#boosts">Stat boosts</a>
+   <a href="#money">Money</a>
+   <a href="#endings">Endings</a>
+   <a href="#sources">Sources</a>
+  </nav>
+  <div class="prog" aria-live="polite">
+   <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="bgc" cx="22" cy="22" r="18"/><circle class="fgc" id="ring" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"/></svg>
+   <div><b id="pct">0%</b><span id="pcount">0 of 0 done</span></div>
+  </div>
+ </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="Introduction">
+ <svg class="scene" id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <div class="copy reveal">
+  <p class="k">Unofficial 100% route for Grand Theft Auto VI</p>
+  <h1>Every mission, in the order that wastes nothing</h1>
+  <p class="lede">All 91 story missions run down the spine. Side jobs, Strangers &amp; Freaks strands and stat boosts branch off at the moment they unlock, and red gates stop you before each point of no return. Tick things off as you go; open any name for its full dossier.</p>
+  <div class="cta"><a class="btn pri" href="#ch1">Start the route</a><a class="btn" href="#endings">Plan your ending</a></div>
+  <div class="figs">
+   <div><b>91</b><span>story missions</span></div>
+   <div><b class="ac" id="fside">0</b><span>side entries placed</span></div>
+   <div><b>8 of 9</b><span>strands for the trophy</span></div>
+   <div><b>8</b><span>endings, one best</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="dials band" id="math" aria-labelledby="math-h">
+ <div class="wrap">
+  <div class="sh"><h2 id="math-h">Three numbers decide how it ends</h2><p>The finale reads your relationship, both criminal profiles and your Family Savings balance. The route below marks the choices that push each one the right way.</p></div>
+  <div class="dg">
+   <div class="dial">
+    <h3>Relationship</h3>
+    <p class="dx">Jason and Lucia's bond, in four steps. You need the top step for the two good bridge endings.</p>
+    <div class="scale"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <div class="sl"><span>Running on Empty</span><span>Not So Hot</span><span>Crazy in Love</span><span>Hot Together</span></div>
+    <ul><li>Up: Lucia's errands and house repairs, the jet ski in <a href="#ch1-day-release">Day Release</a>, telling her in <a href="#ch1-swamped">Swamped</a>, breakfast together, Jason's medication, the fries, Surf and Turf, Lorena's $5,000, asking for help in <a href="#ch3-hidden-charges">Hidden Charges</a>.</li><li>Down: the poolside shoot in <a href="#ch3-safe-word">Safe Word</a>, leaving your partner behind in <a href="#ch3-bricked-up">Bricked Up</a>.</li></ul>
+   </div>
+   <div class="dial">
+    <h3>Criminal profiles</h3>
+    <p class="dx">One each for Jason and Lucia. Professional is the target; Violent or worse fails the bridge escape; Irredeemable can never be undone.</p>
+    <div class="scale"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="sl" style="direction:ltr"><span style="color:var(--gold);font-weight:700">Professional</span><span>Hardened</span><span>Violent</span><span style="color:var(--dim);font-weight:400">Irredeemable</span></div>
+    <ul><li>Spare or incapacitate: Arnold, the smugglers, Halifax, Felipe, Omar.</li><li>Professional bonuses: defusing the Kolts, protecting Pete's cargo, finishing Monty's interrogation, taking Boobie's red bag.</li></ul>
+   </div>
+   <div class="dial">
+    <h3>Family Savings</h3>
+    <p class="dx">The shared BuckMe account opened in <a href="#ch1-buck-me">Buck Me</a>. Pocket cash is lost when you die, get arrested or hit a chapter break; savings are not.</p>
+    <p class="big">$2,000,000</p>
+    <ul><li>Target before Protective Custody, plus about $150,000 in checking for Abe's fee.</li><li>Payouts on the route are in <a href="#money">Money</a>.</li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="ctl" id="route">
+ <div class="in">
+  <div class="chips scroll" role="group" aria-label="Show">
+   <button class="chip" type="button" data-f="all" aria-pressed="true">Everything</button>
+   <button class="chip" type="button" data-f="m" aria-pressed="false">Story only</button>
+   <button class="chip" type="button" data-f="side" aria-pressed="false">Side jobs</button>
+   <button class="chip" type="button" data-f="f" aria-pressed="false">Strangers &amp; Freaks</button>
+   <button class="chip" type="button" data-f="b" aria-pressed="false">Stat boosts</button>
+   <button class="chip" type="button" data-f="x" aria-pressed="false">Missable</button>
+   <button class="chip" type="button" data-f="c" aria-pressed="false">Has a choice</button>
+  </div>
+  <label class="srch"><span class="sr">Search missions, people and places</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search a mission, contact or place" autocomplete="off"></label>
+  <label class="tgl"><input id="hide" type="checkbox"> Hide done</label>
+ </div>
+</div>
+
+<div class="band" style="padding-top:0"><div class="wrap" id="chapters"></div></div>
+
+<section class="board band" id="strangers" aria-labelledby="str-h">
+ <div class="wrap">
+  <div class="sh"><h2 id="str-h">Strangers &amp; Freaks trophy board</h2><p>Nine strands count toward the trophy and you need eight, so one is spare. Starting a strand is not enough: the trophy counter only moves when its last part is done.</p></div>
+  <div class="trophy">
+   <div><p class="tbig"><span id="tnum">0</span> <small>of 8 needed</small></p></div>
+   <div class="segs" id="segs" aria-hidden="true"></div>
+  </div>
+  <div class="sg" id="sgrid"></div>
+  <p class="also"><b>Strands with their own trophy instead:</b> Kenton (This Was No Boat Accident), Billy (The Lone Rider), Andy (Road to Rehabilitation), Tyrone (Spin On This!), Randy (Supply &amp; Demand). <b>Secret questlines that do not count:</b> No Paws Clause (missable), Mind Maze Mushroom and Hyde Island Kidnapper. Guides have not published reliable triggers for these three, so they are left off the route.</p>
+ </div>
+</section>
+
+<section class="band" id="boosts" aria-labelledby="bo-h" style="background:var(--bg)">
+ <div class="wrap">
+  <div class="sh"><h2 id="bo-h">Permanent stat boosts</h2><p>Eight one-time boosts to Health, Stamina and Focus. They go to whichever character earns them, and five can be missed, so the route takes each one at its first chance.</p></div>
+  <div class="bt" id="btab"></div>
+ </div>
+</section>
+
+<section class="money band" id="money" aria-labelledby="mo-h" style="background:#0a2326;border-top:1px solid var(--line)">
+ <div class="wrap">
+  <div class="sh"><h2 id="mo-h">One-off payouts cover a fifth of the target</h2><p>Known fixed rewards on this route, largest first. The rest of the $2,000,000 has to come from repeatable work: Yasmani's bank and vault jobs, fences and robberies. Guides do not give totals for those.</p></div>
+  <div class="mg">
+   <div class="bars" id="bars"></div>
+   <div>
+    <p class="mtot" id="mtot">$0</p>
+    <p style="color:var(--mute)">from the payouts listed, with Felipe spared</p>
+    <h3 style="font-size:28px;margin-top:24px">Cash you need on hand</h3>
+    <div class="costs">
+     <div class="cost"><span>Lucia's necklace at Siren's Chest, Chapter 1</span><b>$475</b></div>
+     <div class="cost"><span>Ready before Checking Out, end of Chapter 2</span><b>about $15,000</b></div>
+     <div class="cost"><span>Lorena in Mami Knows Best, Chapter 3</span><b>$5,000</b></div>
+     <div class="cost"><span>DWNPLY in Ride or Die, unless you win at basketball</span><b>$1,580</b></div>
+     <div class="cost"><span>Abe's fee in checking before Protective Custody</span><b>$150,000</b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="endings band" id="endings" aria-labelledby="en-h">
+ <div class="wrap">
+  <div class="sh"><h2 id="en-h">Eight endings from one office</h2><p>Everything branches from Protective Custody. Set your numbers and choices on the left; the tree lights the path you are on and names the ending it reaches.</p></div>
+  <div class="eg">
+   <form class="planner" id="planner" aria-label="Ending planner">
+    <label for="p-rel">Relationship<select id="p-rel"><option value="1">Running on Empty</option><option value="2">Not So Hot</option><option value="3">Crazy in Love</option><option value="4" selected>Hot Together</option></select></label>
+    <label for="p-pj">Jason's profile<select id="p-pj"><option value="pro" selected>Professional</option><option value="hard">Hardened</option><option value="vio">Violent or worse</option></select></label>
+    <label for="p-pl">Lucia's profile<select id="p-pl"><option value="pro" selected>Professional</option><option value="hard">Hardened</option><option value="vio">Violent or worse</option></select></label>
+    <label for="p-sav">Family Savings <output id="p-savo" for="p-sav">$2,000,000</output><input id="p-sav" type="range" min="0" max="2500000" step="50000" value="2000000"></label>
+    <label for="p-tog">At the start of Protective Custody<select id="p-tog"><option value="tog" selected>Stay together</option><option value="split">Split up</option></select></label>
+    <label for="p-men">At the end, with Méndez<select id="p-men"><option value="shoot" selected>Shoot Méndez</option><option value="deal">Take his deal</option></select></label>
+    <label for="p-road">At the bridge roadblock<select id="p-road"><option value="swim" selected>Swim For It</option><option value="nos">No Surrender</option></select></label>
+    <label for="p-exit">After swimming<select id="p-exit"><option value="take" selected>Take the Exit</option><option value="wait">Let the Exit prompt expire</option></select></label>
+    <label for="p-tower">Lucia, at the tower<select id="p-tower"><option value="down" selected>Stay Down</option><option value="defend">Defend Jason</option></select></label>
+   </form>
+   <div>
+    <div class="res" id="res" aria-live="polite"><p class="rk">Your ending</p><h3 id="res-n">Two Years Later</h3><p id="res-d"></p></div>
+    <ul class="tree" id="tree">
+     <li data-n="pc"><span class="nd">Protective Custody<small>Abe's office, downtown Vice City</small></span>
+      <ul>
+       <li data-n="tog"><span class="nd">Stay together</span>
+        <ul><li data-n="shA"><span class="nd">Shoot Méndez<small>the bridge scene</small></span>
+         <ul><li data-n="road"><span class="nd">Roadblock on the Fleming Key bridge</span>
+          <ul>
+           <li data-n="swim"><span class="nd">Swim For It</span>
+            <ul>
+             <li data-n="e-two"><span class="end best">Two Years Later<small>Exit, Hot Together, both Professional, $2M saved. Both live.</small></span></li>
+             <li data-n="e-fall"><span class="end">Jason Takes the Fall<small>Exit, Hot Together, Professional or Hardened, under $2M. Jason is jailed.</small></span></li>
+             <li data-n="e-fail"><span class="end">Failed Escape<small>Exit expires, or a Violent profile. Both die.</small></span></li>
+             <li data-n="e-unk"><span class="end">Not documented yet<small>Exit below Hot Together. Guides do not say.</small></span></li>
+            </ul></li>
+           <li data-n="nos"><span class="nd">No Surrender</span><ul><li data-n="e-nos"><span class="end">No Surrender<small>Both die, whatever your numbers.</small></span></li></ul></li>
+          </ul></li></ul></li></ul></li>
+       <li data-n="deal"><span class="nd">Take Méndez's deal<small>together or apart</small></span><ul><li data-n="e-deal"><span class="end">Méndez's Deal<small>The swamp scene. Both die.</small></span></li></ul></li>
+       <li data-n="split"><span class="nd">Split up</span>
+        <ul><li data-n="shB"><span class="nd">Shoot Méndez<small>the tower scene</small></span>
+         <ul>
+          <li data-n="e-rocco"><span class="end">Jason Escapes with Rocco<small>Both Professional, $500,000+ saved. Both live, apart.</small></span></li>
+          <li data-n="e-sac"><span class="end">The Sacrifice<small>Lucia stays down. Jason dies.</small></span></li>
+          <li data-n="e-def"><span class="end">Defend Jason<small>Lucia fights back. Both die.</small></span></li>
+         </ul></li></ul></li>
+      </ul></li>
+    </ul>
+    <ul class="check" aria-label="Best ending checklist">
+     <li>Hot Together, both profiles Professional, $2,000,000 in Family Savings and Abe's fee in checking before Protective Custody.</li>
+     <li>Never split up; refuse to shoot Mattia in Starting From Zero; shoot Méndez; Swim For It, then take the Exit.</li>
+    </ul>
+    <p class="enote">Endings follow KeenGamer's guide of 17 December 2026; Dork had not confirmed a count. KeenGamer also says finishing an ending drops you back before Protective Custody so you can try another, while other guides say there is no mission replay. Keep a separate save to be safe.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sources band" id="sources" aria-labelledby="so-h">
+ <div class="wrap">
+  <div class="sh"><h2 id="so-h">Where this comes from</h2><p>Compiled on 20 December 2026, a month after launch, from the guides below. They disagree in places, and every disagreement is marked on its entry as "Guides differ".</p></div>
+  <div class="srcg">
+   <div><h3>Story order and choices</h3><ul>
+    <li><a href="https://www.keengamer.com/articles/guides/gta-6-walkthrough-all-chapters-and-story-missions-in-order/">KeenGamer: all chapters and story missions in order</a> <span>order and counts used here</span></li>
+    <li><a href="https://www.keengamer.com/articles/guides/gta-6-all-story-mission-choices-and-consequences/">KeenGamer: story choices and consequences</a></li>
+    <li><a href="https://www.keengamer.com/articles/guides/gta-6-endings-guide-all-endings-and-how-to-get-the-best-one/">KeenGamer: endings guide</a></li>
+    <li><a href="https://readdork.com/gaming/gta-6-walkthrough">Dork: GTA 6 walkthrough</a> <span>contacts, places, rewards</span></li>
+   </ul></div>
+   <div><h3>Side content</h3><ul>
+    <li><a href="https://powerpyx.com/gta-6-all-strangers-freaks-side-missions">PowerPyx: all Strangers &amp; Freaks</a></li>
+    <li><a href="https://finalboss.io/gta-6-strangers-and-freaks">FinalBoss: Strangers &amp; Freaks by chapter</a></li>
+    <li><a href="https://beebom.com/gta-6-strangers-and-freaks-side-missions/">Beebom: Strangers &amp; Freaks rewards</a></li>
+    <li><a href="https://beebom.com/all-gta-6-permanent-stat-boost-missions/">Beebom: permanent stat boosts</a></li>
+    <li><a href="https://beebom.com/gta-6-chapter-1-missable-items-activities/">Beebom: Chapter 1 missables</a></li>
+    <li><a href="https://beebom.com/gta-6-donnies-lost-drugs-side-mission/">Beebom: Donnie's Lost Drugs</a></li>
+   </ul></div>
+   <div><h3>Known disagreements</h3><ul>
+    <li><span>Story count: KeenGamer and Dork count 91. Beebom counts 118 because it includes story tasks.</span></li>
+    <li><span>Chapters 2 and 3 have the same missions in every guide but a slightly different order. KeenGamer's order is used.</span></li>
+    <li><span>Chapter 5: some guides put Doggie Bag before VC Baby.</span></li>
+    <li><span>Power Play: most guides say Lucia plays it; one says Jason.</span></li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap">
+ <p>Leonida Runbook is an unofficial fan guide. It is not made, approved or endorsed by Rockstar Games or Take-Two Interactive; Grand Theft Auto and the game's names and places are theirs. Scenes on this page are original illustrations.</p>
+ <p>Your ticks are kept in this browser only.</p>
+</div></footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-t" hidden>
+ <div class="bk" data-close></div><div class="lbt"></div><div class="lbb"></div>
+ <div class="pn" id="pn" tabindex="-1">
+  <button class="x" type="button" data-close aria-label="Close dossier">×</button>
+  <div class="hdr" id="dhdr"></div>
+  <div class="bd" id="dbd"></div>
+  <div class="nav">
+   <button class="btn" type="button" id="dprev"><span><span class="nx">Previous</span><span id="dprevn"></span></span></button>
+   <button class="btn pri" type="button" id="ddone">Mark done</button>
+   <button class="btn" type="button" id="dnext"><span><span class="nx">Next</span><span id="dnextn"></span></span></button>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><div><b id="toast-t"></b><span id="toast-s"></span></div></div>
+
+<script>
+{
+/* ---------- data: route ---------- */
+const CH=[
+{id:"prologue",k:"Prologue",n:"Prologue",where:"Hamlet Correctional",lead:"Lucia",scene:"jail",intro:"A short scripted opener. There is nothing to miss, so play it straight through.",items:[
+ {t:"m",n:"Prologue",w:"L",at:"Hamlet Correctional, then a flashback",go:"Starts the game",d:"Lucia is in prison. A playable flashback shows the payday-loan robbery that put her there, and the getaway is built to fail.",r:"None. The arrest is scripted.",tip:"Control passes to Jason when it ends."}
+]},
+{id:"ch1",k:"Chapter 1",n:"Just Like Paradise",where:"Leonida Keys",lead:"Jason, then Lucia",base:"Jason's house, Key Lento",scene:"keys",intro:"The chapter with the most to lose. Tourist Trap takes the house, the pocket cash and every Keys favour, so the route clears each one the moment it appears and parks money in Family Savings before the end.",items:[
+ {t:"m",n:"Gone Fishing",w:"J",by:"Cal Hampton",at:"Pelican Valley swamp, then Brian's Marina",d:"Jason's first job in the Keys, out on the water with Cal.",u:"Jason's house in Key Lento",x:"Take the cash from the trailer at the Kingfisher camp before you leave."},
+ {t:"m",n:"Gear Up",w:"J",at:"Ammu-Nation, Key Lento",go:"Self-started at the store marker",d:"Buy a long gun for the work ahead.",c:[["Shotgun","Close-range option",0],["Tactical rifle","Longer reach",0]],cq:"Pick a long gun"},
+ {t:"m",n:"Just a Scratch",w:"J",by:"Joey",at:"Coastal Auto Care, Key Lento",go:"Self-started at the garage",r:"Free engine repair and respray",u:"The mod shop at Coastal Auto Care",dis:"Dork lists this and Lab Fees in either order."},
+ {t:"m",n:"Lab Fees",w:"J",by:"Brian Heder",at:"Moonstone Boutique, Key Lento",r:"$600, by mail",u:"Brian's lockup as a fence"},
+ {t:"m",n:"Unwanted Attention",w:"J",by:"Cal Hampton",at:"Police impound, Hamlet",d:"Get a red Imponte Phoenix out from under the police.",r:"$150 from Brian",u:"Police scanner app"},
+ {t:"m",n:"Pipework",w:"J",by:"Brian and Mandy",at:"Mandy's house, Key Lento",c:[["Interrupt Mandy","",0],["Provoke Mandy","",0],["Defuse Mandy","",0]],cq:"How Jason handles Mandy"},
+ {t:"k",n:"Macizo cigars",w:"J",at:"Mandy's yard, Key Lento",go:"Available after Pipework",d:"Three cigars sit in the yard.",x:"Gone after Chapter 1.",why:"You are standing in the yard already."},
+ {t:"s",n:"Get Shirley's Rum",w:"J",by:"Shirley",at:"The gate beside Jason's house",go:"Appears after Pipework",d:"Fetch a bottle of Salty Squid Rum from Three Sheets Liquor and bring it back.",r:"Permanent Focus boost and a criminal profile boost",u:"Steal the Scooter",x:"Both Shirley favours vanish when Tourist Trap starts.",bo:"F"},
+ {t:"s",n:"Steal the Scooter",w:"J",by:"Shirley",at:"Shirley's gate, Key Lento",go:"After Get Shirley's Rum",c:[["Steal the scooter","Completes the favour",1],["Refuse","Leaves it undone",0]],cq:"Shirley's ask",x:"Lost once Tourist Trap starts."},
+ {t:"m",n:"Hey Arnold!",w:"J",by:"Brian Heder",at:"Crastenburg Hotel pool bar, then Maroon Key radar station and the docks",d:"Find Arnold at the hotel and run him down across the Keys.",c:[["Spare Arnold","Restrained rating; one guide says Brian pays $10,000 in Chapter 4",1],["Kill Arnold","Hurts the criminal profile",0]],u:"Island Dreams",dis:"KeenGamer reports the $10,000; Dork says sparing only changes the profile."},
+ {t:"m",n:"Island Dreams",w:"J",by:"Kenton Rees",at:"Wreck dive off Key Lento",d:"Dive a wreck with Kenton's crew.",c:[["Harpoon the shark","Dobbs survives",1],["Hold fire","Dobbs dies",0]],r:"$400",u:"Kenton's treasure dives"},
+ {t:"s",n:"Kenton's dive sites",w:"J",by:"Kenton Rees",at:"Dive sites around Key Lento",go:"After Island Dreams",d:"Treasure dives for Kenton.",ps:["Search the Dive Sites","Check in with Kenton"],tip:"The strand ends with Maritime Dispute in Chapter 3, which carries its own trophy."},
+ {t:"m",n:"Feng Shui",w:"J",by:"Cal, by text",at:"Jason's house, Key Lento",d:"Set the house up.",u:"Three home console games and Cal's fishing side job"},
+ {t:"k",n:"Lucia's necklace",w:"J",at:"Siren's Chest",go:"For sale after Feng Shui",r:"Necklace for Lucia",d:"Costs $475.",x:"Only sold in Chapter 1.",tip:"Pay the motel rent in Chapter 2 or Linda takes it as collateral."},
+ {t:"s",n:"Catch a Bigger Fish",w:"J",by:"Cal Hampton",at:"Cal's fishing spots",go:"After Feng Shui",d:"Cal's fishing side job."},
+ {t:"s",n:"Lucia's errands and house repairs",w:"J",at:"Around Key Lento and Jason's house",go:"Before Coming Home",d:"Five errands for Lucia and repairs to the house.",why:"Lucia arrives in the next mission; finishing these first starts the relationship higher. Paint colour makes no difference."},
+ {t:"m",n:"Coming Home",w:"J",by:"Lucia, by phone",at:"Hamlet Correctional, then The Rusty Anchor, Key Lento",d:"Pick Lucia up on her release.",u:"Lucia moves into Jason's house"},
+ {t:"m",n:"Buck Me",w:"B",by:"Lucia, by phone",at:"Fleeca bank, Key Lento",u:"BuckMe app and the Family Savings account",tip:"Family Savings is the balance the finale reads. Start feeding it now."},
+ {t:"m",n:"Clean Up After Donnie",w:"J",by:"Donnie, by phone",at:"Fishing spot near Hamlet",r:"$600, by mail",c:[["Reason with the Kingfishers","Dialogue only",0],["Threaten them","Dialogue only",0]],cq:"Talking to the Kingfishers",dis:"Dork says this can come before or after Buck Me, and one outlet counts it as an errand rather than a mission."},
+ {t:"m",n:"Down to Earth",w:"J",by:"Brian Heder",at:"Brian's Marina",d:"A smuggling flight, with Lucia aboard.",c:[["Incapacitate the smugglers","Keeps the profile Professional",1],["Kill them","Pushes the profile toward Violent",0]]},
+ {t:"s",n:"Balcony meditation",w:"B",at:"Jason's house balcony, mornings",go:"After Down to Earth",d:"Meditate with Lucia on the balcony.",x:"Chapter 1 only, and it may be needed for the Positive Mental Attitude trophy."},
+ {t:"f",n:"The Final Flush",sd:"merle",w:"J",by:"Dr. Merle",at:"Restroom QR code on Corsair Key; meet at Frank's Waffles",d:"The No Flushers questline.",r:"Permanent max Stamina",x:"Flush yourself before you leave or the boost is lost.",bo:"S",cnt:1},
+ {t:"f",n:"Retest Freddie's Defenses",sd:"freddie",w:"J",by:"Freddie, a doomsday prepper",at:"Freddie's place, listed as North Leonard County",d:"Test the prepper's defences.",r:"About $10,000 and a hurricane weather unlock",tip:"Can be done in any chapter; doing it now banks the money early.",cnt:1},
+ {t:"f",n:"Search for the Skunk Ape",sd:"kirk",w:"J",by:"Kirk",at:"Flyer at the bar in Hamlet, then the swamp",go:"Read the flyer, call Kirk, go to the swamp at night",d:"Start Kirk's hunt for the Skunk Ape, also called Mr. Mangrove.",tm:"Night only",tip:"The rest of the strand opens in Chapter 2.",cnt:1},
+ {t:"b",n:"Mushroom Trip",w:"J",at:"Shipping container at a work site east of Lake Tallaloko",d:"Eat what you find in the container.",r:"Permanent Stamina boost",tip:"Only the character who eats it gets the boost.",bo:"S"},
+ {t:"m",n:"Clear Skies",w:"J",by:"Brian, then Donnie",d:"An escort job with Pilot Pete and a meet with a biker crew."},
+ {t:"m",n:"Day Release",w:"B",by:"Mattia and Kat",at:"A yacht, then a night out in Vice City",d:"A day on the water and a night in the city with friends.",c:[["Ride the jet ski together","Relationship up",1],["Hold hands","Relationship up",1],["Dress colour, drugs","No lasting effect reported",0]],cq:"Moments with Lucia",x:"Pick up Lucia's sunglasses on the yacht."},
+ {t:"s",n:"Ring the Bell!",w:"J",by:"Cal, by text",at:"The Rusty Anchor, Key Lento",go:"Text after Day Release",r:"Exclusive merch"},
+ {t:"g",n:"Sell at Donnie's trailer now",l:["Donnie's trailer stops buying stolen goods once Swamped is done. Brian's lockup keeps working."]},
+ {t:"m",n:"Swamped",w:"J",by:"Brian and Lorrie Heder",at:"Kingfisher camp, Grassrivers",c:[["Tell Lucia about Brian's retirement","Relationship up",1],["Keep it secret","You argue during Recalibration",0]]},
+ {t:"s",n:"Donnie's Lost Drugs",w:"J",by:"Brian Heder",at:"Open water east of Corsair Key",go:"Starts automatically after Swamped",d:"Take diving gear from Kenton's boat, find the sunken boat under the floating debris, bring up the bag and drop it at Brian's.",r:"$1,200 to BuckMe",tip:"Watch for sharks. One guide lists it as needed for 100%."},
+ {t:"m",n:"Don Gone",w:"J",by:"Brian Heder",at:"Donnie's trailer",d:"Clear out the trailer and destroy the car.",x:"Loot Donnie's H&L .38 and the aviator sunglasses before the car goes up."},
+ {t:"m",n:"Recalibration",w:"J",by:"Lucia or Cal",at:"Cal's fishing trip",tip:"Make a manual save after this. It is the last safe point in the Keys.",dis:"Guides disagree on who gives this mission."},
+ {t:"g",pnr:1,n:"Tourist Trap locks the Keys",l:["Finish both Shirley favours.","Grab the three Macizo cigars and buy Lucia's necklace at Siren's Chest.","Do the morning balcony meditation with Lucia.","Finish The Final Flush for the Stamina boost.","Sell everything to a fence.","Move pocket cash into Family Savings, at least $5,000. The house and your pocket cash are lost.","Save in a fresh slot. There is no mission replay."]},
+ {t:"m",n:"Tourist Trap",w:"B",by:"Mattia",at:"Grassrivers Visitor Center",d:"A locker job goes wrong, crooked officers move in and you escape by boat.",x:"Jason's house and the pocket cash are gone, and free roam is locked until the chapter ends."},
+ {t:"m",n:"Home Sweet Home",w:"L",at:"Jason's house",d:"Lucia has to get out of the house.",c:[["Reach Andy without being seen","Unlocks Andy's jacket for Lucia",1],["Escape alone","No jacket",0]]},
+ {t:"m",n:"Discharge Time",w:"L",at:"Vice City Hospital",d:"Ends the chapter. Jason plays one section.",tip:"Chapter 2 opens with Lucia alone in Port Gellhorn."}
+]},
+{id:"ch2",k:"Chapter 2",n:"Paradise Lost",where:"Port Gellhorn",lead:"Lucia, then both",base:"Starlet Motel, Port Gellhorn",scene:"gellhorn",intro:"Lucia carries the first half alone. The motel's notice board starts two counting strands, and three Chapter 2 stat boosts can be missed, so all of it is done before Checking Out.",items:[
+ {t:"m",n:"What's in the Bag?",w:"L",by:"Linda",at:"Starlet Motel, Port Gellhorn",c:[["Pay the rent first","Lucia keeps the necklace",1],["Leave rent unpaid","Linda takes the necklace as collateral",0]],cq:"Linda and the necklace"},
+ {t:"m",n:"Ambulance Chaser",w:"L",d:"Get rid of an ambulance.",dis:"Dork places this fifth in the chapter."},
+ {t:"m",n:"Just Moved In",w:"L",at:"The Alpha store",d:"Stock up on supplies for the motel room."},
+ {t:"m",n:"Girls' Trip",w:"L",by:"Vicki and Dunk",d:"A run for painkillers.",c:[["Defuse the Kolts, twice","No fight, Professional points for Lucia",1],["Provoke them","A fight",0]],u:"Dunk as a fence",tip:"If it stalls at the painkillers, phone Dunk."},
+ {t:"m",n:"Moses",w:"L",by:"Moses",d:"Register a car of Lucia's own.",u:"Moses's stolen-car orders"},
+ {t:"m",n:"Daily Driver",w:"L",by:"Moses",d:"Steal an '82 Canis Crawler."},
+ {t:"s",n:"Moses's car orders",w:"L",by:"Moses",go:"After Daily Driver",d:"Six Sultan deliveries, then a gift.",ps:["Steal Vehicles for Moses","Collect Moses' Gift"],dis:"FinalBoss describes Sultan deliveries; PowerPyx names the two parts. Probably the same content."},
+ {t:"m",n:"Slam Dunk",w:"L",by:"Dunk",at:"The docks",d:"Trouble with the Kolts and a visit to Dr Bill.",c:[["Give Jason his medication","Relationship up",1],["Skip it","No gain",0]]},
+ {t:"f",n:"Kyle McKittrick's farm",sd:"kyle",w:"L",by:"Kyle McKittrick",at:"Flyer at the Starlet Motel, then McKittrick Farm",d:"Odd jobs for a farmer who calls himself the Red Hulk.",ps:["Check Out McKittrick Farm","Collect Chemicals for Kyle","Buddy?"],r:"Cash and Stamina",c:[["Pay, negotiate, leave collateral or steal the van","How you get the chemicals",0],["Buddy?: kill or let him escape, hug or decline","The strand's ending",0]],cq:"Choices along the way",x:"Skipping the first part can lock out the rest. Keep one save through all three.",cnt:1},
+ {t:"b",n:"Hazardous Materials",w:"L",at:"McKittrick Farm",go:"End of Kyle's chemical job",d:"Eat the strawberry the moment it is offered.",r:"Permanent Stamina boost",x:"Easy to miss, and lost if Kyle's strand locks.",bo:"S"},
+ {t:"f",n:"Alvan West's trophy room",sd:"alvan",w:"L",by:"Alvan West",at:"Poster at the Starlet Motel",d:"Missing tourists around Port Gellhorn lead to a killer.",ps:["Gellhorn's Missing Tourists","Missing Person (Return to the Trophy Room)"],r:"Glasses and weapons",cnt:1},
+ {t:"m",n:"Breakfast Run",w:"B",d:"Three robberies in a morning.",c:[["Have breakfast together","Relationship up",1],["Skip breakfast","No gain",0]]},
+ {t:"m",n:"Coffee Break",w:"B",d:"Investigate three places in any order.",u:"Switching between Jason and Lucia, and joint optional jobs",tip:"From here you choose who earns each stat boost."},
+ {t:"b",n:"UFO Abduction",w:"B",at:"A flashing parked car near the Starlet Motel",go:"At night",r:"Permanent Health, Stamina and Focus, plus the trophy The Truth Is Out There",x:"Chapter 2 only.",bo:"HSF"},
+ {t:"b",n:"Circles of Hell",w:"B",at:"Hellhole house, north Port Gellhorn",go:"Go alone between 10 PM and 4 AM",d:"Fight your way down and defeat Satan.",r:"Permanent Health, plus a shotgun, a shirt and a tattoo",bo:"H"},
+ {t:"b",n:"Iguana Shooting Challenge",w:"B",by:"The ecologists",at:"Woods east of Port Gellhorn",d:"Accept the $250 wager. The practice round alone does not count.",r:"Permanent Focus boost",x:"Missable after Chapter 2.",bo:"F"},
+ {t:"s",n:"Bret Vogel's hunts",w:"J",by:"Bret Vogel",at:"Bret's marker in Lummox County",go:"After Coffee Break, as Jason, alone",ps:["Veteran Hunted","Bret's Target Decks"]},
+ {t:"s",n:"Billy's jobs",w:"B",by:"Billy",at:"Mud Club and around Port Gellhorn",go:"After Coffee Break",ps:["Thrillbillies","Twist Wrist, Smash, Grab","Mall Rats","The Impaler","Hometown Heroes"],r:"$2,000 from Twist Wrist, Smash, Grab; the trophy The Lone Rider at the end",tip:"Later parts carry into Chapter 3."},
+ {t:"f",n:"Help Kirk Find Mr. Mangrove",sd:"kirk",w:"B",by:"Kirk",at:"The swamp near Hamlet",go:"At night",ps:["Search for Tree Effigies","Help Kirk Find Mr. Mangrove"],r:"Up to $11,000 for the strand and the Mister Mangrove Laird 350 rifle",c:[["Shoot the creature","",0],["Shoot Kirk","",0],["Do nothing","",0]],cq:"The final scene, worth about $10,000",tm:"Night only",cnt:1},
+ {t:"f",n:"Dodos Rising",sd:"dodos",w:"B",at:"Around Leonida, including a fracking site",go:"Available in any chapter",ps:["Bring Out the Chimp","Sisters of the Sea","Twin Flames","Dodo Rise"],tip:"This is the backup strand if you miss one of the others.",cnt:1},
+ {t:"s",n:"Find Cars for Wyman",w:"B",by:"Wyman",go:"Ultimate Edition only",d:"A classic-car collection hunt."},
+ {t:"m",n:"Afternoon Delight",w:"B",by:"Vicki",at:"A strip club",d:"Rob Vicki's boss.",c:[["Help Frankie","Jason performs while Lucia robs; easier",1],["Refuse","A harder robbery and escape",0]]},
+ {t:"g",pnr:1,n:"Checking Out closes the motel for good",l:["Have about $15,000 ready.","Finish Kyle's farm, including the strawberry.","Get the UFO Abduction and the Iguana wager.","Sell loot, then save in a fresh slot."]},
+ {t:"m",n:"Checking Out",w:"B",at:"Starlet Motel",d:"Regroup at the motel, fight off the attackers and run for Vice City.",x:"The motel is removed permanently."}
+]},
+{id:"ch3",k:"Chapter 3",n:"Tits Ass Drug Money",where:"Vice City",lead:"Jason and Lucia",base:"A borrowed Bayside apartment",scene:"vice",intro:"The longest chapter and the busiest for side work: four fences, three counting strands and the timed race with Yago. It closes on the Cartel Heist, where a perfect run is worth $150,000 and a life.",items:[
+ {t:"m",n:"Welcome to Vice City",w:"B",by:"Dre'Quan",c:[["Take his money","Unlocks a dancer scene",0],["Refuse","Goes straight to Boobie",0]]},
+ {t:"m",n:"Dealer's Choice",w:"J",by:"Dre'Quan",d:"Handle a drug deal for Dre'Quan.",c:[["Sell it pure","The peaceful route",1],["Cut the product","Starts a dispute",0],["Charge full price","Triggers a shootout",0],["Charge half price","Avoids the shootout",1]],cq:"Product, then price"},
+ {t:"f",n:"Yago's street races",sd:"yago",w:"J",by:"Yago",at:"Salton",go:"Opens after Dealer's Choice",ps:["Join a Street Race","Bumper to Bumper","Race Against Yago","Brother to Brother"],r:"Up to $7,300 and Yago's race car",c:[["Save Yago","",0],["Leave him","",0]],cq:"The last scene",tm:"Race Against Yago",x:"Race Against Yago runs on a timer. Do it as soon as the hourglass appears, and save first.",dis:"KeenGamer lists a save-or-leave choice; Dork says Yago dies either way.",cnt:1},
+ {t:"m",n:"Meet the Heders",w:"B",by:"Brian and Lorrie Heder",d:"Dinner with the Heders.",c:[["Order Surf and Turf","Lucia relationship up",1],["Cigar, yes or no","No effect",0]]},
+ {t:"m",n:"Dubious Provenance",w:"B",by:"Halifax",d:"An antique statue changes hands.",c:[["Hand over the statue","Earns the Crowex watch",1],["Reject the deal","No watch, and you must contact him again",0],["Spare Halifax","Profile stays clean",1],["Shoot Halifax","Profile hit",0]]},
+ {t:"m",n:"Mami Knows Best",w:"L",by:"Mia",d:"An alligator, an old property and the M7 gang.",c:[["Give Lorena $5,000","Relationship up",1],["Keep the money","No gain",0],["Destroy the M7 gang house, or leave it","Your call",0]]},
+ {t:"m",n:"South Leonida Real Estate",w:"L",by:"Mia",d:"A Viper hostage job, continuing the M7 work."},
+ {t:"m",n:"Tyrone",w:"J",by:"Tyrone",d:"A short meeting.",u:"Tyrone as a fence"},
+ {t:"m",n:"Here, Kitty Kitty",w:"J",by:"Tyrone",d:"Track down Charles.",c:[["Pay the man $20","Same result",0],["Find another way in","Same result",0]]},
+ {t:"s",n:"Tyrone's jobs",w:"J",by:"Tyrone",go:"After Here, Kitty Kitty, as Jason",ps:["Take Out Kitty Litter","Spin On This"],r:"The trophy Spin On This!"},
+ {t:"m",n:"Car Service",w:"L",by:"Raul",d:"Steal a Schafter V12."},
+ {t:"s",n:"Andy's Cellerica",w:"L",by:"Andy",go:"After Car Service and Mami Knows Best",ps:["Climbing the Cellerichain","Pay the Cellerica Fee","Peach!","Read the Label","Puff Puff Pass"],r:"The trophy Road to Rehabilitation",tip:"Lucia only."},
+ {t:"m",n:"Top Billing",w:"B",at:"A Real Dimez concert",c:[["Lucia takes Jason's fries","Relationship up",1],["Fries, cash or nothing for the homeless man","Your call",0]]},
+ {t:"m",n:"Boobie Time",w:"J",by:"Boobie",at:"A smoke shop",d:"A cash collection."},
+ {t:"s",n:"Yasmani's jobs",w:"B",by:"Yasmani",go:"After Boobie Time",ps:["Jewelry Jobs","ATM Jobs","Payday Loan Jobs","Steal the Gold Blammer","Bank Jobs","Tail the Security Van"],u:"Snap Gun, from the jewellery jobs",tip:"ATM Jobs, the Gold Blammer and Bank Jobs can be skipped. The vault jobs in Chapter 4 are the big earners."},
+ {t:"s",n:"Dunk's Robbery Tips",w:"B",by:"Dunk"},
+ {t:"f",n:"Papa Audacity's stunts",sd:"audacity",w:"B",by:"Papa Audacity",at:"Ocean Beach",ps:["The Unknown Stuntman","Trial by Tire","Quit Your Job, Sell Your House","AudaCity Stunts","Catching a Whale","The Audacity"],r:"AudaCity Sandking and about $25,000",c:[["Sell DacityCoin early","",0],["Hold and sell later","",0]],cq:"When to sell the coin",tip:"The cash depends on when you sell. Save before the decision.",cnt:1},
+ {t:"b",n:"Project Rumba",w:"B",at:"IAA Black Site, North Mariana County",d:"The keypad code is 085355.",r:"Permanent Focus boost",tip:"Make a manual save before going in.",bo:"F"},
+ {t:"s",n:"Maritime Dispute",w:"J",by:"Kenton Rees",r:"The trophy This Was No Boat Accident",d:"Kenton's last dive job."},
+ {t:"m",n:"First Impressions",w:"B",by:"Raul",d:"Run a decoy getaway."},
+ {t:"m",n:"Caught Slipping",w:"B",d:"Someone breaks into the apartment."},
+ {t:"m",n:"Crosstown Traffic",w:"B",d:"Chase the Guardia brother while Lucia tails a target."},
+ {t:"m",n:"Credit Check",w:"B",at:"Fleeca banks",d:"A run of bank robberies.",c:[["Either mask set","No difference",0],["Affectionate moments","Relationship up",1]]},
+ {t:"m",n:"Clonin' Keys, Makin' Gs",w:"B",by:"Randy",d:"Steal Randy's Zorrusso.",u:"Randy as a fence"},
+ {t:"s",n:"Randy's wish list",w:"B",by:"Randy",go:"After Clonin' Keys, Makin' Gs",ps:["Randy's Wish List","Steal the Coquette D10","Dale Mamba","Mansion Thrax","Delivery Day","Collect the Tempesta"],r:"The trophy Supply & Demand"},
+ {t:"m",n:"Sinfrontera National Bank",w:"B",d:"Scout the bank."},
+ {t:"m",n:"Security Expert",w:"B",by:"Nicole Park",d:"Bring in a security specialist."},
+ {t:"m",n:"Ride or Die",w:"J",by:"DWNPLY",d:"Get DWNPLY's sneakers and car.",c:[["Win the basketball challenge","Keeps $1,580",1],["Pay $1,580","Same result",0]]},
+ {t:"m",n:"Company Property",w:"B",by:"Pilot Pete",d:"Move Pete's weapons shipment.",c:[["Protect the cargo","Professional bonus and extra explosives for Hidden Charges",1],["Let it take damage","Fewer explosives",0]],tip:"You meet Pilot Pete here; his strand opens in Chapter 4."},
+ {t:"m",n:"The Missing Link",w:"L",by:"Monty",d:"Monty and a 1992 pistol.",c:[["Finish the interrogation","Professional bonus and heist information",1],["Kill him early","Information missing",0]],tip:"Monty dies either way."},
+ {t:"m",n:"Safe Word",w:"B",by:"Gil",d:"Crack Gil's safe at an adult shoot.",c:[["Decline the poolside shoot","No harm done",1],["Take part","Relationship down",0]]},
+ {t:"m",n:"Cooties",w:"L",d:"A music video shoot."},
+ {t:"m",n:"Bricked Up",w:"B",by:"Raymond",d:"Bricks, and $3,500 on the line.",c:[["Take Boobie's red bag","Professional bonus and $3,500 from Boobie",1],["Leave your partner behind","Relationship down",0]]},
+ {t:"m",n:"Hidden Charges",w:"B",d:"Plant charges on cell towers.",c:[["Ask for help","Relationship up and more time in the heist",1],["Work alone","Less time",0]]},
+ {t:"g",n:"Before The Cartel Heist",soft:1,l:["Save first.","Plan a path to all 10 large cash stacks before the alarm. That is the $150,000 Perfect Heist, and the only way Nicole lives."]},
+ {t:"m",n:"The Cartel Heist",w:"B",d:"The bank job everything in this chapter was building to.",c:[["Grab all 10 large stacks before the alarm","Nicole survives, $150,000 Perfect Heist",1],["Miss any","Nicole dies in the escape",0]],r:"$150,000 for a perfect run"}
+]},
+{id:"ch4",k:"Chapter 4",n:"Vice City, Baby",where:"Ocean Beach",lead:"Jason and Lucia",base:"Room 701, the Y Hotel, Ocean Beach",scene:"ocean",intro:"Money season. BuckMe Black raises the account limit to $2,000,000, Pilot Pete's deliveries and the vault jobs pay the most in the game, and Bad Driver! has to be cleared before Power Play.",items:[
+ {t:"m",n:"Ocean Beach",w:"B",at:"The Y Hotel, Ocean Beach",d:"Move into room 701."},
+ {t:"m",n:"Another Life",w:"L",u:"BuckMe Black, with a $2,000,000 limit"},
+ {t:"m",n:"Company Cars",w:"B",at:"Status Auto Imports",r:"Free vehicles",tip:"Guides suggest the Pfister Comet S2 or the Canis Kamacho."},
+ {t:"m",n:"Lawyer Up",w:"B",by:"Abe Gonzalez",d:"Hire a lawyer. His fee is paid through BuckMe as a story task."},
+ {t:"s",n:"Attend Eddie Acosta's Party",w:"B",by:"Eddie Acosta, by text",at:"Heathcliff Heights",go:"Opens with the Pool Day story task; go alone",r:"An NFT worth $50,000",c:[["Pay","",0],["Intimidate","",0],["Refuse","",0]],cq:"Dealing with Eddie",tip:"Pool Day also opens Pilot Pete's strand."},
+ {t:"f",n:"Pilot Pete's deliveries",sd:"pete",w:"J",by:"Pilot Pete",at:"Sundown Private Airfield, Southpoint Airfield and other strips",go:"After Pool Day, as Jason",ps:["Passing the Torch","Backseat Pilot","Pete's Deliveries (Southpoint Airfield)","Pete's Deliveries (Avery Allen & Co.)","Deliver Packages"],r:"About $92,000, the KZ-59 and the Dodo",tip:"Recover the plane first. This is the biggest strand payout in the game.",cnt:1},
+ {t:"s",n:"Pick Up Shayna",w:"L",by:"Shayna",d:"Answer the call (This Is a Free Call) and collect Shayna.",tm:"Timed",x:"Expires if you leave it."},
+ {t:"m",n:"Party Hard",w:"B",by:"Valentina",at:"Megamundo HQ, downtown, then the helipad",d:"Personal security for Andrés de León.",u:"Bad Driver! and Photo/Shoot"},
+ {t:"s",n:"Bad Driver!",w:"B",by:"Andrea",d:"Deal with Felipe.",c:[["Spare Felipe","His Declasse '80 Impaler, via Collect Felipe's Gift",1],["Kill Felipe","$20,000 from Andrea",0]],x:"Closes for good when Power Play starts."},
+ {t:"m",n:"Heavy Lifting",w:"B",by:"Raul",at:"Houseboat at Vinewood Beach, Ajax Gym on Washington Beach, Grand Majestic Aparthotel roof",d:"Tail a pair of bodybuilders."},
+ {t:"m",n:"Photo/Shoot",w:"B",by:"Dre'Quan",at:"A Tequesta skyscraper roof",r:"$6,000 and two W-10 weapon variants"},
+ {t:"m",n:"Making Gainz",w:"L",by:"Raul",at:"The gym, then the Stockyard",d:"Get close to Nate.",c:[["Accept Nate's steroids","Raises Lucia's muscle",0],["Decline","No change",0]],tip:"From here until VCIA Takedown the two cannot be seen together in public."},
+ {t:"m",n:"Watch It",w:"B",by:"Royce Jones",at:"VYB",c:[["Pick Nola's outfit","Cosmetic",0]]},
+ {t:"m",n:"Cash Injections",w:"L",by:"Nate",at:"Ocean Beach",d:"Sell Synthol with Nate."},
+ {t:"m",n:"Amateur Hour",w:"L",by:"Cisco",d:"Lean on a director who owes Cisco money."},
+ {t:"m",n:"Dirty Work",w:"B",by:"Raina",d:"Jason books a session while Lucia takes photos."},
+ {t:"m",n:"Too Much Baggage",w:"J",by:"Karim",at:"The airport",d:"Work as a baggage handler and plant bugs."},
+ {t:"m",n:"Adventures in Babysitting",w:"J",by:"Andrés de León",at:"The Vault",d:"Security duty goes wrong and Rafa is taken.",c:[["Accept or refuse Andrés's drugs","No change",0]]},
+ {t:"m",n:"Fresh Evidence",w:"J",by:"Dre'Quan",d:"Steal blackmail material on Dante Fresh. Rock, paper, scissors decides who opens the hidden door."},
+ {t:"g",n:"Finish Bad Driver! before Power Play",soft:1,l:["Starting Power Play closes Felipe's job permanently.","Spare Felipe and collect his Impaler later."]},
+ {t:"m",n:"Power Play",w:"L",by:"Kordell",d:"Kordell's first job: the wine authenticator plan.",dis:"KeenGamer and PowerPyx say Lucia plays it; Dork cites a guide that says Jason."},
+ {t:"m",n:"Child's Play",w:"B",at:"A cement factory",d:"Rescue Rafa.",c:[["Kill or spare Gustavo","Gustavo's fate does not change",0]]},
+ {t:"m",n:"Headliners",w:"B",at:"VYB launch party",d:"A launch night with the Real Dimez, with several small choices: VIP guests, how you get in and whether you stay."},
+ {t:"m",n:"Close Surveillance",w:"J",by:"Karim",d:"Tail Nate and Cisco to Omar's apartment and catch Senator Camila Fuentes on camera."},
+ {t:"m",n:"Delivery Method",w:"J",at:"Transport Security Services building",d:"Load Lucia's credentials into the system."},
+ {t:"m",n:"Team Building",w:"L",by:"Kordell Grant",at:"An underground fight club",d:"Meet Kordell, then Raul."},
+ {t:"m",n:"Fully Catered",w:"B",at:"The airport",d:"Steal the catering truck."},
+ {t:"m",n:"VCIA Takedown",w:"B",at:"The airport",d:"Raul's crew against Kordell's in the airport heist.",c:[["Incapacitate Omar","Professional bonus",1],["Kill Omar","No bonus",0]],r:"The trophy Hi-Jacked",u:"Being seen together in public again"},
+ {t:"s",n:"That's Where the Money Is",w:"B",by:"Yasmani",go:"Open by VCIA Takedown at the latest",d:"Bank vault jobs.",tip:"The main way to fill Family Savings toward $2,000,000. Run them now.",dis:"KeenGamer says the intro opens them earlier; Dork says VCIA Takedown does."},
+ {t:"m",n:"Sunset",w:"B",at:"Raul's houseboat",d:"Valentina has sold Raul out.",c:[["Shoot Raul","Raul dies",0],["Refuse","Raul dies anyway",0]]},
+ {t:"g",n:"Before Starting From Zero",soft:1,l:["Sell your loot. Some fences disappear around the finale.","Keep the relationship high. The split-up option only appears when it is low."]},
+ {t:"m",n:"Starting From Zero",w:"B",d:"Police on your trail and accounts frozen. Recover the hard drive and the statue, and meet Giorgio Gallo.",c:[["Stay together","Keeps every ending open",1],["Split up","Locks some endings",0],["Shoot nobody","The gun is empty anyway",1],["Shoot Mattia or Giorgio","Not on the best route",0]]}
+]},
+{id:"ch5",k:"Chapter 5",n:"Top of the World, Ma",where:"Vice City and the coast",lead:"Jason and Lucia",base:"Giorgio's penthouse",scene:"top",intro:"Seven missions. The last free roam is before Protective Custody, so the gate below is your final checklist.",items:[
+ {t:"m",n:"Bird in the Hand",w:"B",by:"Giorgio Gallo",at:"Giorgio's penthouse, then Mile Zero Air Station",d:"Giorgio explains the hard drive. Three Navy ORCAs scope the coast guard HQ and you steal a helicopter."},
+ {t:"m",n:"Taking Liberties",w:"B",by:"Giorgio Gallo",at:"Giorgio's spa",d:"Pardons are offered, and a hitman sets a new job: destroy a rival cocaine shipment."},
+ {t:"m",n:"VC Baby",w:"B",by:"Mattia",at:"Giorgio's penthouse",d:"Kat goes into labour.",c:[["Help Mattia","Drive him to the hospital",0],["Refuse","Mattia breaks his leg",0]],tip:"Mattia survives either way."},
+ {t:"m",n:"Doggie Bag",w:"L",by:"Vinny",d:"Steal Rocco, the coast guard drug dog, by sending agents to search a cruise ship.",dis:"PowerPyx and Beebom put this before VC Baby."},
+ {t:"m",n:"Operation Savage Glory",w:"B",at:"Coast guard HQ",d:"Destroy the rival shipment and recover Giorgio's seized cocaine."},
+ {t:"g",pnr:1,n:"Protective Custody runs straight to the credits",l:["$2,000,000 in Family Savings.","About $150,000 in checking for Abe's fee.","Relationship at Hot Together and both profiles Professional.","Eight Strangers & Freaks strands finished.","Save in a separate slot."]},
+ {t:"m",n:"Protective Custody",w:"B",by:"Abe Gonzalez",at:"Abe's office, downtown Vice City",d:"Giorgio betrays you. You are arrested separately, fight through corrupt police and face Méndez.",c:[["Stay together","Keeps the bridge endings",1],["Split up","Tower endings",0],["Shoot Méndez","Bridge or tower",1],["Take Méndez's deal","Both die",0]],x:"Once you accept at Abe's office there is no more free roam."},
+ {t:"m",n:"The End of the Road",w:"B",at:"The penthouse, then the Fleming Key bridge roadblock",d:"The last run. The roadblock choice sets the ending.",c:[["Swim For It, then take the Exit","Two Years Later, with the numbers in place",1],["No Surrender","Both die",0]],tip:"See the ending planner for every branch."}
+]}
+];
+
+const STR=[
+ {k:"merle",n:"Dr. Merle",c:"Chapter 1",r:"Permanent max Stamina",p:1},
+ {k:"freddie",n:"Freddie",c:"Any chapter",r:"About $10,000, hurricane weather",p:1},
+ {k:"kirk",n:"Kirk",c:"Chapters 1 to 2",r:"Up to $11,000, Laird 350 rifle",p:3},
+ {k:"dodos",n:"Dodos Rising",c:"Any chapter",r:"Backup strand",p:4},
+ {k:"kyle",n:"Kyle McKittrick",c:"Chapter 2",r:"Cash, Stamina",p:3},
+ {k:"alvan",n:"Alvan West",c:"Chapter 2",r:"Glasses, weapons",p:2},
+ {k:"yago",n:"Yago",c:"Chapter 3",r:"Up to $7,300, his race car",p:4},
+ {k:"audacity",n:"Papa Audacity",c:"Chapter 3",r:"AudaCity Sandking, about $25,000",p:6},
+ {k:"pete",n:"Pilot Pete",c:"Chapter 4",r:"About $92,000, KZ-59, Dodo",p:5}
+];
+
+const PAY=[
+ ["The Cartel Heist, perfect run","ch3-the-cartel-heist",150000],
+ ["Pilot Pete's strand, about","ch4-pilot-pete-s-deliveries",92000],
+ ["Eddie Acosta's party NFT","ch4-attend-eddie-acosta-s-party",50000],
+ ["Papa Audacity's strand, about","ch3-papa-audacity-s-stunts",25000],
+ ["Kill Felipe in Bad Driver!, skipped","ch4-bad-driver",20000,1],
+ ["Kirk's strand, up to","ch2-help-kirk-find-mr-mangrove",11000],
+ ["Freddie's strand, about","ch1-retest-freddie-s-defenses",10000],
+ ["Spare Arnold, paid in Chapter 4 (one guide)","ch1-hey-arnold",10000],
+ ["Yago's strand, up to","ch3-yago-s-street-races",7300],
+ ["Photo/Shoot","ch4-photo-shoot",6000],
+ ["Boobie's red bag in Bricked Up","ch3-bricked-up",3500],
+ ["Twist Wrist, Smash, Grab","ch2-billy-s-jobs",2000],
+ ["Donnie's Lost Drugs","ch1-donnie-s-lost-drugs",1200]
+];
+
+const END={
+ two:["Two Years Later","Both survive. Two years on, Lucia buys Jason out. This is the best ending.","best"],
+ fall:["Jason Takes the Fall","Jason goes to prison and Lucia walks free. Raise savings to $2,000,000 and both profiles to Professional for the best ending.","mid"],
+ fail:["Failed Escape","Both die on the bridge. A Violent profile, or letting the Exit prompt expire, causes this.","bad"],
+ nos:["No Surrender","Both die at the roadblock, whatever your numbers.","bad"],
+ deal:["Méndez's Deal","The deal is a trap. Both die in the swamp.","bad"],
+ rocco:["Jason Escapes with Rocco","Both survive, but apart. Needs both profiles Professional and at least $500,000 saved, per one guide.","mid"],
+ sac:["The Sacrifice","Lucia stays down and lives; Jason dies.","bad"],
+ def:["Defend Jason","Lucia fights back at the tower. Both die.","bad"],
+ unk:["Not documented yet","Guides have not said what happens if you stay together and escape below Hot Together. Expect Failed Escape or Jason Takes the Fall.","mid"]
+};
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const TY={m:"Story",s:"Side job",f:"Strangers & Freaks",b:"Stat boost",k:"Pickup"};
+const WHO={J:"Jason",L:"Lucia",B:"Both"};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f1=n=>n.toFixed(1);
+
+/* ---------- flatten ---------- */
+const ALL=[];let story=0;
+CH.forEach(ch=>{let last=null;ch.items.forEach((it,i)=>{it.ch=ch;it.id=it.t==="g"?ch.id+"-gate-"+i:ch.id+"-"+slug(it.n);if(it.t==="m"){story++;it.num=story;it.prev=last;last=it}ALL.push(it)})});
+const TRACK=ALL.filter(x=>x.t!=="g");
+const BYID=Object.fromEntries(ALL.map(x=>[x.id,x]));
+
+/* ---------- state ---------- */
+const KEY="leonida-runbook-v1";
+const DEF={done:{},f:"all",q:"",hide:false,p:{rel:"4",pj:"pro",pl:"pro",sav:2000000,tog:"tog",men:"shoot",road:"swim",exit:"take",tower:"down"}};
+let S=JSON.parse(JSON.stringify(DEF));
+const merge=d=>{if(!d||typeof d!=="object")return;S={...S,...d,done:{...S.done,...(d.done||{})},p:{...S.p,...(d.p||{})}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- scene drawing ---------- */
+let gid=0;
+const grad=(id,stops,v=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}">${stops.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}"${a!=null?` stop-opacity="${a}"`:""}/>`).join("")}</linearGradient>`;
+const palm=(x,y,s,c,flip=1,edge)=>{const h=150*s,cx=x+28*s*flip,cy=y-h;const leaf=(a,l,dr)=>{const r=a*Math.PI/180,ex=cx+Math.cos(r)*l*s,ey=cy+Math.sin(r)*l*s+dr*s,mx=cx+Math.cos(r)*l*s*.5,my=cy+Math.sin(r)*l*s*.5-16*s,nx=cx+Math.cos(r)*l*s*.55,ny=cy+Math.sin(r)*l*s*.55-2*s;return`M${f1(cx)},${f1(cy)} Q${f1(mx)},${f1(my)} ${f1(ex)},${f1(ey)} Q${f1(nx)},${f1(ny)} ${f1(cx)},${f1(cy)}Z`};const fr=[[-178,88,34],[-148,92,10],[-112,70,-4],[-72,72,-4],[-34,92,12],[-4,88,34],[160,70,40],[22,70,44]].map(a=>leaf(a[0],a[1],a[2])).join(" ");return`<g fill="${c}"><path d="M${f1(x-6*s)},${y} Q${f1(x+6*s*flip)},${f1(y-h*.55)} ${f1(cx-3*s)},${f1(cy)} L${f1(cx+3*s)},${f1(cy)} Q${f1(x+14*s*flip)},${f1(y-h*.55)} ${f1(x+6*s)},${y}Z"/><g class="sway" style="transform-origin:${f1(cx)}px ${f1(cy)}px;animation-delay:-${(x%5).toFixed(1)}s"><path d="${fr}"/></g>${edge?`<path d="M${f1(x+6*s)},${y} Q${f1(x+14*s*flip)},${f1(y-h*.55)} ${f1(cx+3*s)},${f1(cy)}" fill="none" stroke="${edge}" stroke-width="${f1(1.4*s)}" opacity=".6"/>`:""}</g>`};
+const skyline=(x0,x1,base,mn,mx,col,seed,lit)=>{const r=rng(seed);let x=x0,s="",w="";while(x<x1){const bw=14+r()*34,bh=mn+r()*(mx-mn);s+=`<rect x="${f1(x)}" y="${f1(base-bh)}" width="${f1(bw)}" height="${f1(bh+2)}"/>`;if(r()>.75)s+=`<rect x="${f1(x+bw/2-1)}" y="${f1(base-bh-16)}" width="2" height="16"/>`;if(lit){const n=Math.floor(bh/26);for(let i=0;i<n;i++){if(r()>.55)w+=`<rect${r()>.8?' class="tw"':""} x="${f1(x+3+r()*(bw-9))}" y="${f1(base-bh+8+i*24+r()*6)}" width="4" height="5" style="animation-delay:-${f1(r()*5)}s"/>`}}x+=bw+1+r()*5}return`<g fill="${col}">${s}</g>${lit?`<g fill="${lit}">${w}</g>`:""}`};
+const bridge=(x0,y0,x1,y1,t0,t1,col,edge)=>{const top=[],bot=[];let piers="";const N=36;for(let i=0;i<=N;i++){const t=i/N,x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-Math.sin(Math.PI*t)*10,th=t0+(t1-t0)*t;top.push([x,y]);bot.push([x,y+th])}for(let i=1;i<=18;i++){const t=Math.pow(i/19,1.3),x=x0+(x1-x0)*t,y=y0+(y1-y0)*t-Math.sin(Math.PI*t)*10,th=t0+(t1-t0)*t,pw=Math.max(2,th*.6);piers+=`<rect x="${f1(x-pw/2)}" y="${f1(y+th-1)}" width="${f1(pw)}" height="${f1(th*2.4)}"/>`}const e="M"+top.map(p=>f1(p[0])+","+f1(p[1])).join(" L");const d=e+" L"+bot.reverse().map(p=>f1(p[0])+","+f1(p[1])).join(" L")+"Z";return{svg:`<g fill="${col}">${piers}<path d="${d}"/></g><path d="${e}" fill="none" stroke="${edge}" stroke-width="2.2" opacity=".85"/>`,path:e}};
+const shimmer=(cx,y0,y1,w0,w1,col,n)=>{let s="";for(let i=0;i<n;i++){const t=i/(n-1),y=y0+(y1-y0)*t,w=w0+(w1-w0)*t;s+=`<rect class="shim" x="${f1(cx-w/2)}" y="${f1(y)}" width="${f1(w)}" height="${f1(2+t*3)}" rx="2" fill="${col}" opacity="${f1(.9-t*.5)}" style="animation-delay:-${f1((i*.37)%3.6)}s"/>`}return s};
+const birds=(x,y,n,c)=>{let s="";for(let i=0;i<n;i++){s+=`<g class="bird" style="animation-delay:-${i*7}s"><path class="wing" d="M${x+i*46},${y+i*14} q8,-8 16,0 q8,-8 16,0" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/></g>`}return s};
+
+const heroScene=()=>{const id="h"+(gid++);const br=bridge(-60,768,1330,616,18,3,"#031315","#ffa774");const r=rng(7);let stars="";for(let i=0;i<34;i++)stars+=`<circle class="tw" cx="${f1(r()*1600)}" cy="${f1(r()*260)}" r="${f1(.6+r()*1.4)}" fill="#fff4dc" style="animation-delay:-${f1(r()*5)}s"/>`;
+return`<defs>${grad(id+"s",[[0,"#05252a"],[.55,"#14504f"],[1,"#1f6461"]])}${grad(id+"g",[[0,"#ff8a55",0],[.55,"#ff8a55",.75],[1,"#ffc277"]])}${grad(id+"w",[[0,"#13423f"],[1,"#03171a"]])}<radialGradient id="${id}sun" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#fff0c2"/><stop offset="1" stop-color="#ff8a55"/></radialGradient><radialGradient id="${id}halo"><stop offset="0" stop-color="#ffb27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb27a" stop-opacity="0"/></radialGradient><clipPath id="${id}c"><rect x="0" y="0" width="1600" height="601"/></clipPath></defs>
+<rect width="1600" height="602" fill="url(#${id}s)"/><rect y="240" width="1600" height="362" fill="url(#${id}g)"/>${stars}
+<circle cx="1080" cy="560" r="330" fill="url(#${id}halo)"/>
+<g clip-path="url(#${id}c)"><g class="sun"><circle cx="1080" cy="585" r="150" fill="url(#${id}sun)"/></g></g>
+<g class="cloud" fill="#ff9f7a" opacity=".45"><rect x="620" y="420" width="520" height="10" rx="5"/><rect x="760" y="438" width="380" height="7" rx="4"/><rect x="1180" y="398" width="300" height="8" rx="4"/></g>
+<g class="cloud s" fill="#ffd4a8" opacity=".35"><rect x="300" y="470" width="420" height="6" rx="3"/><rect x="1260" y="482" width="360" height="6" rx="3"/></g>
+${birds(820,300,3,"#08262a")}
+<g opacity=".85">${skyline(1240,1640,602,24,150,"#3f716c",11,"#ffd69a")}</g>
+<path d="M0,602 Q120,588 260,598 T520,602Z" fill="#2a5a56"/><path d="M1380,602 q60,-8 140,0Z" fill="#2a5a56"/>
+<rect y="600" width="1600" height="300" fill="url(#${id}w)"/>
+${shimmer(1080,610,800,90,330,"#ffb46b",14)}
+<g class="bob"><path d="M752,655 l26,0 l-4,7 l-20,0Z M764,654 l0,-34 l14,32Z" fill="#06282b"/></g>
+${br.svg}
+<circle r="3.4" fill="#ff5148"><animateMotion dur="14s" repeatCount="indefinite" path="${br.path}"/></circle>
+<circle r="3.4" fill="#ff5148"><animateMotion dur="14s" begin="-6s" repeatCount="indefinite" path="${br.path}"/></circle>
+<circle r="3.8" fill="#fff1cf"><animateMotion dur="12s" begin="-3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="${br.path}"/></circle>
+<circle r="3.8" fill="#fff1cf"><animateMotion dur="12s" begin="-9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear" path="${br.path}"/></circle>
+<path d="M0,830 Q160,792 340,800 T640,836 L700,900 L0,900Z" fill="#021012"/><path d="M0,830 Q160,792 340,800 T640,836" fill="none" stroke="#ff9a6b" stroke-width="2" opacity=".5"/>
+${palm(150,826,1.55,"#021012",1,"#ff9a6b")}${palm(330,812,1.15,"#021012",-1,"#ff9a6b")}${palm(470,836,.85,"#021012",1)}${palm(1530,912,1.7,"#021012",-1,"#ff9a6b")}`};
+
+const SC={
+ jail:{a:"#1b1011",b:"#b4502f",sun:["#ffcf8a",260,190,60],draw:id=>{let f="";for(let x=0;x<=1200;x+=34)f+=`<rect x="${x}" y="150" width="4" height="110"/>`;return`<g class="p1">${skyline(0,1200,200,10,40,"#3b1c19",3)}</g><g class="p2" fill="#120707">${f}<rect x="0" y="160" width="1200" height="3"/><rect x="0" y="196" width="1200" height="3"/><rect x="0" y="232" width="1200" height="3"/><rect x="880" y="40" width="34" height="220"/><rect x="862" y="28" width="70" height="26"/><path d="M856,28 L897,6 L938,28Z"/></g><g class="beam" style="transform-origin:897px 40px"><path d="M897,40 L640,260 L760,260Z" fill="#ffd9a0" opacity=".14"/></g><rect y="250" width="1200" height="10" fill="#0a0404"/>`}},
+ keys:{a:"#0d4547",b:"#ff8a55",sun:["#ffe1a6",820,210,80],draw:id=>{const b=bridge(-40,236,1000,196,12,2,"#031315","#ffa774");return`<rect y="200" width="1200" height="60" fill="#0b3536"/>${shimmer(820,206,250,50,150,"#ffb46b",6)}<g class="p2">${b.svg}</g><g class="p3">${palm(90,262,.9,"#021012",1)}${palm(210,262,.65,"#021012",-1)}${palm(1130,262,1,"#021012",-1)}</g>`}},
+ gellhorn:{a:"#17302a",b:"#e0913f",sun:["#ffd28a",300,200,70],draw:id=>{let g="";const r=rng(5);for(let x=0;x<1200;x+=9){const h=16+r()*34;g+=`<path d="M${x},262 q${f1(2+r()*4)},${f1(-h)} ${f1(5+r()*4)},0Z"/>`}let poles="";for(let x=80;x<1200;x+=260)poles+=`<rect x="${x}" y="70" width="5" height="190"/><rect x="${x-22}" y="84" width="50" height="4"/>`;return`<g class="p1">${skyline(0,1200,215,6,26,"#2c3a26",9)}</g><g class="p2" fill="#0a120d">${poles}<path d="M82,86 Q212,120 342,86 T602,86 T862,86 T1122,86" fill="none" stroke="#0a120d" stroke-width="2"/><rect x="930" y="96" width="8" height="166"/><rect x="880" y="60" width="150" height="56" rx="6"/></g><text x="955" y="100" font-family="Big Shoulders Display,Arial Narrow,sans-serif" font-weight="800" font-size="34" fill="#ff7a4d" class="blink" style="animation-duration:3s">MOTEL</text><g class="p3" fill="#08100b">${g}</g>`}},
+ vice:{a:"#071826",b:"#d24a6e",sun:null,draw:id=>`<g class="p1" opacity=".7">${skyline(0,1200,225,30,110,"#2a2440",21,"#ffcf8a")}</g><g class="p2">${skyline(-20,1220,240,50,190,"#0b1020",33,"#ffd69a")}</g><rect y="238" width="1200" height="22" fill="#060a14"/>${shimmer(600,242,256,600,900,"#d24a6e",3)}`},
+ ocean:{a:"#041a24",b:"#167a7d",sun:["#e8f6ef",980,60,26],draw:id=>`<g class="p1">${skyline(300,900,210,40,150,"#0c2f37",41,"#ffe2a8")}</g><rect y="208" width="1200" height="52" fill="#04161c"/>${shimmer(980,214,252,30,90,"#bfe7e0",5)}<path d="M0,250 Q300,236 600,246 T1200,244 L1200,260 L0,260Z" fill="#0d2c2a"/><g class="p3">${palm(140,262,1,"#01090b",1)}${palm(260,262,.7,"#01090b",-1)}${palm(1080,262,1.05,"#01090b",-1)}</g>`},
+ top:{a:"#03090d",b:"#2f4d58",sun:["#f1f6f2",200,70,22],draw:id=>`<g class="beam" style="transform-origin:420px 260px"><path d="M420,260 L330,0 L380,0Z" fill="#cfe9ff" opacity=".1"/></g><g class="beam" style="transform-origin:860px 260px;animation-delay:-4s"><path d="M860,260 L900,0 L950,0Z" fill="#cfe9ff" opacity=".1"/></g><g class="p1">${skyline(0,1200,230,30,120,"#0d1c22",51,"#ffd69a")}</g><g class="p2" fill="#02070a"><rect x="560" y="40" width="90" height="220"/><rect x="574" y="22" width="62" height="20"/><rect x="603" y="0" width="4" height="22"/></g><g fill="#ffd69a"><rect x="572" y="50" width="66" height="8"/></g><circle cx="605" cy="2" r="3" fill="#ff5148" class="blink"/><g class="bob"><path d="M870,60 h46 a10,10 0 0 1 0,16 h-46z M880,60 v-6 M846,58 h80" stroke="#02070a" stroke-width="3" fill="#02070a"/><circle cx="916" cy="68" r="2.5" fill="#ff5148" class="blink"/></g>`}
+};
+const strip=k=>{const s=SC[k],id="s"+(gid++);return`<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${grad(id+"g",[[0,s.a],[1,s.b]])}<radialGradient id="${id}r"><stop offset="0" stop-color="${s.sun?s.sun[0]:"#fff"}" stop-opacity=".5"/><stop offset="1" stop-color="${s.sun?s.sun[0]:"#fff"}" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="260" fill="url(#${id}g)"/>${s.sun?`<circle cx="${s.sun[1]}" cy="${s.sun[2]}" r="${s.sun[3]*2.6}" fill="url(#${id}r)"/><circle class="sun" cx="${s.sun[1]}" cy="${s.sun[2]}" r="${s.sun[3]}" fill="${s.sun[0]}"/>`:""}${s.draw(id)}</svg>`};
+
+/* ---------- render route ---------- */
+const field=(l,v)=>v?`<div><dt>${l}</dt><dd>${esc(v)}</dd></div>`:"";
+const body=it=>{const trig=it.go||(it.t==="m"&&it.prev?"Opens after "+it.prev.n:"");return`${it.d?`<p class="ds">${esc(it.d)}</p>`:""}<dl class="fs">${field("Start at",it.at)}${field("Contact",it.by)}${field("Trigger",trig)}${field("Reward",it.r)}${field("Unlocks",it.u)}${it.tm?field("Timing",it.tm):""}</dl>${it.ps?`<ol class="parts">${it.ps.map(p=>`<li>${esc(p)}</li>`).join("")}</ol>`:""}${it.c?`<div class="fork"><p class="fk">${esc(it.cq||"Your choice")}</p><ul>${it.c.map(([o,e,b])=>`<li class="${b?"best":""}"><span class="o">${esc(o)}</span>${e?`<span class="e">${esc(e)}</span>`:""}${b?'<span class="pill">Best route</span>':""}</li>`).join("")}</ul></div>`:""}${it.x?`<p class="nt ms"><b>Missable.</b> ${esc(it.x)}</p>`:""}${it.why?`<p class="nt why"><b>Why now.</b> ${esc(it.why)}</p>`:""}${it.tip?`<p class="nt tip"><b>Tip.</b> ${esc(it.tip)}</p>`:""}${it.dis?`<p class="nt dis"><b>Guides differ.</b> ${esc(it.dis)}</p>`:""}`};
+const tags=it=>[it.cnt?'<span class="tg cnt">Counts for trophy</span>':"",it.bo?'<span class="tg bo">Stat boost</span>':"",it.tm?'<span class="tg tm">Timed</span>':"",it.x?'<span class="tg ms">Missable</span>':"",it.c?'<span class="tg ch">Choice</span>':""].join("");
+const label=it=>TY[it.t]+(it.num?" · "+it.num+" of 91":"");
+const card=it=>{if(it.t==="g")return`<li class="gate${it.soft?" soft":""}" id="${it.id}"><div class="haz"></div><div class="gin"><p class="gk">${it.pnr?"Point of no return":"Before you go on"}</p><h3>${esc(it.n)}</h3><ul>${it.l.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></li>`;
+ const key=[it.n,it.by,it.at,it.d,it.r,it.u,(it.ps||[]).join(" ")].filter(Boolean).join(" ").toLowerCase();
+ return`<li class="it t-${it.t}${it.t!=="m"?" br":""}" id="${it.id}" data-k="${esc(key)}"><span class="dot" aria-hidden="true"></span><article class="cd"><header class="ch"><button class="chk" type="button" data-id="${it.id}" aria-pressed="false" aria-label="Mark ${esc(it.n)} done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="tt"><p class="ty">${label(it)}</p><h3><button class="op" type="button" data-id="${it.id}" aria-haspopup="dialog">${esc(it.n)}</button></h3></div><span class="who w-${it.w}">${WHO[it.w]}</span></header>${body(it)}<div class="tgs">${tags(it)}</div><span class="stamp" aria-hidden="true">Done</span></article></li>`};
+$("#chapters").innerHTML=CH.map(ch=>{const n=ch.items.filter(x=>x.t!=="g").length,m=ch.items.filter(x=>x.t==="m").length;return`<section class="chap" id="${ch.id}" aria-labelledby="${ch.id}-h"><div class="card">${strip(ch.scene)}<div class="lb t"></div><div class="lb b"></div><div class="flare"></div><div class="cap">${ch.k!==ch.n?`<p class="ck">${ch.k}</p>`:""}<h2 id="${ch.id}-h">${esc(ch.n)}</h2><p class="cm">${esc(ch.where)} · ${esc(ch.lead)}${ch.base?" · base: "+esc(ch.base):""} · ${m} story, ${n-m} side</p><div class="cprog"><div class="bar"><i data-cp="${ch.id}"></i></div><span data-cpt="${ch.id}">0 of ${n}</span></div></div></div><p class="cintro">${esc(ch.intro)}</p><ol class="spine">${ch.items.map(card).join("")}</ol><p class="none" data-none="${ch.id}" hidden>Nothing in this chapter matches.</p></section>`}).join("");
+$("#scene").innerHTML=heroScene();
+$("#fside").textContent=TRACK.filter(x=>x.t!=="m").length;
+
+/* boards */
+$("#segs").innerHTML="<i></i>".repeat(9);
+const strandItems=k=>TRACK.filter(x=>x.sd===k);
+$("#sgrid").innerHTML=STR.map(s=>{const first=strandItems(s.k)[0];return`<a class="sc" href="#${first?first.id:"route"}" data-sk="${s.k}"><span class="st">Not started</span><h3>${esc(s.n)}</h3><p class="m">${esc(s.c)} · ${s.p} part${s.p>1?"s":""}</p><p>${esc(s.r)}</p></a>`}).join("");
+const BO=TRACK.filter(x=>x.bo);
+const pip=b=>["H","S","F"].map(c=>`<i class="${b.includes(c)?c.toLowerCase():""}" title="${{H:"Health",S:"Stamina",F:"Focus"}[c]}">${c}</i>`).join("");
+$("#btab").innerHTML=BO.map(b=>`<a class="br2" href="#${b.id}" data-bo="${b.id}"><b>${esc(b.n)}</b><span class="pp" aria-label="${esc(b.bo.split("").map(c=>({H:"Health",S:"Stamina",F:"Focus"}[c])).join(", "))}">${pip(b.bo)}</span><span class="wh">${esc(b.ch.k)} · ${esc(b.at||"")}</span><span class="st">${b.x?"Missable":"Any time"}</span></a>`).join("");
+const pmax=Math.max(...PAY.map(p=>p[2]));
+$("#bars").innerHTML=PAY.map(([n,id,v,skip],i)=>`<a class="bar2${skip?" skip":""}" href="#${id}"><span>${esc(n)}</span><b>${money(v)}</b><span class="tr"><i style="width:${(v/pmax*100).toFixed(1)}%;animation-delay:${(i*.06).toFixed(2)}s"></i></span></a>`).join("");
+$("#mtot").textContent="about "+money(PAY.filter(p=>!p[3]).reduce((a,p)=>a+p[2],0));
+
+/* ---------- progress ---------- */
+const toast=(t,s)=>{$("#toast-t").textContent=t;$("#toast-s").textContent=s;const el=$("#toast");el.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("show"),2600)};
+const refresh=()=>{const done=TRACK.filter(x=>S.done[x.id]).length,pct=Math.round(done/TRACK.length*100);
+ $("#pct").textContent=pct+"%";$("#pcount").textContent=done+" of "+TRACK.length+" done";$("#ring").style.strokeDashoffset=(113.1*(1-done/TRACK.length)).toFixed(1);
+ TRACK.forEach(x=>{const li=document.getElementById(x.id);if(!li)return;const d=!!S.done[x.id];li.classList.toggle("done",d);const b=li.querySelector(".chk");b.setAttribute("aria-pressed",d);b.setAttribute("aria-label",(d?"Mark not done: ":"Mark done: ")+x.n)});
+ CH.forEach(ch=>{const its=ch.items.filter(x=>x.t!=="g"),d=its.filter(x=>S.done[x.id]).length;const bar=document.querySelector(`[data-cp="${ch.id}"]`);if(bar)bar.style.width=(d/its.length*100)+"%";const t=document.querySelector(`[data-cpt="${ch.id}"]`);if(t)t.textContent=d+" of "+its.length})
+ let strands=0;STR.forEach(s=>{const its=strandItems(s.k),d=its.filter(x=>S.done[x.id]).length,el=document.querySelector(`[data-sk="${s.k}"] .st`);const full=its.length&&d===its.length;if(full)strands++;el.className="st"+(full?" dn":d?" ip":"");el.textContent=full?"Done":d?"In progress":"Not started"});
+ $("#tnum").textContent=Math.min(strands,8);$$("#segs i").forEach((i,n)=>i.classList.toggle("on",n<strands));
+ BO.forEach(b=>{const el=document.querySelector(`[data-bo="${b.id}"] .st`);if(S.done[b.id]){el.textContent="Done";el.className="st dn"}else{el.textContent=b.x?"Missable":"Any time";el.className="st"}});
+ if(!dlg.hidden&&cur)$("#ddone").textContent=S.done[cur.id]?"Mark not done":"Mark done"};
+const toggle=id=>{const it=BYID[id];if(!it)return;S.done[id]=!S.done[id];if(!S.done[id])delete S.done[id];save();refresh();if(S.done[id]){const li=document.getElementById(id);li.classList.remove("stampin");void li.offsetWidth;li.classList.add("stampin");const done=TRACK.filter(x=>S.done[x.id]).length;toast(it.n,"Logged. Route "+Math.round(done/TRACK.length*100)+"% complete")}};
+
+/* ---------- filters ---------- */
+const applyFilter=()=>{const q=S.q.trim().toLowerCase(),f=S.f;
+ $$(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===f));
+ CH.forEach(ch=>{let shown=0;ch.items.forEach(it=>{const li=document.getElementById(it.id);if(!li)return;let ok;if(it.t==="g")ok=f==="all"&&!q;else{const k=li.dataset.k;ok=(f==="all"||(f==="side"?it.t==="s"||it.t==="k":f==="x"?!!it.x:f==="c"?!!it.c:it.t===f))&&(!q||k.includes(q))&&!(S.hide&&S.done[it.id]);if(ok)shown++}li.hidden=!ok});document.querySelector(`[data-none="${ch.id}"]`).hidden=shown>0})};
+
+/* ---------- dossier ---------- */
+const dlg=$("#dlg");let cur=null,lastFocus=null;
+const scramble=(el,text)=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=text;return}const ch="ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789";let f=0;const tot=18;clearInterval(scramble.h);scramble.h=setInterval(()=>{f++;el.textContent=text.split("").map((c,i)=>c===" "||i<text.length*f/tot?c:ch[Math.floor(Math.random()*ch.length)]).join("");if(f>=tot){clearInterval(scramble.h);el.textContent=text}},28)};
+const openD=id=>{const it=BYID[id];if(!it||it.t==="g")return;cur=it;const i=TRACK.indexOf(it),pv=TRACK[i-1],nx=TRACK[i+1];
+ $("#dhdr").innerHTML=strip(it.ch.scene)+`<div class="scan"></div><div class="ht"><p class="ty" style="color:var(--gold)">${esc(it.ch.k)} · ${esc(it.ch.n)}</p><p class="ty">${label(it)}</p><h2 id="dlg-t"></h2><span class="who w-${it.w}" style="justify-self:start">${WHO[it.w]}</span></div>`;
+ $("#dbd").innerHTML=body(it)+`<div class="tgs">${tags(it)}</div><p class="rt">Entry ${i+1} of ${TRACK.length} on the route. Arrow keys move along it.</p>`;
+ $("#dprevn").textContent=pv?pv.n:"Start of route";$("#dnextn").textContent=nx?nx.n:"End of route";$("#dprev").disabled=!pv;$("#dnext").disabled=!nx;
+ const wasHidden=dlg.hidden;if(wasHidden){lastFocus=document.activeElement;dlg.hidden=false;document.body.style.overflow="hidden"}else{const pn=$("#pn");pn.style.animation="none";void pn.offsetWidth;pn.style.animation=""}
+ scramble($("#dlg-t"),it.n);refresh();$("#pn").scrollTop=0;$("#pn").focus()};
+const closeD=()=>{dlg.hidden=true;document.body.style.overflow="";cur=null;if(lastFocus&&lastFocus.focus)lastFocus.focus()};
+const step=d=>{if(!cur)return;const n=TRACK[TRACK.indexOf(cur)+d];if(n)openD(n.id)};
+
+/* ---------- endings ---------- */
+const P=["rel","pj","pl","sav","tog","men","road","exit","tower"];
+const ending=p=>{const pro=p.pj==="pro"&&p.pl==="pro";if(p.men==="deal")return"deal";if(p.tog==="split")return pro&&+p.sav>=500000?"rocco":p.tower==="defend"?"def":"sac";if(p.road==="nos")return"nos";if(p.exit==="wait"||p.pj==="vio"||p.pl==="vio")return"fail";if(+p.rel===4)return pro&&+p.sav>=2000000?"two":"fall";return"unk"};
+const PATH={two:["pc","tog","shA","road","swim","e-two"],fall:["pc","tog","shA","road","swim","e-fall"],fail:["pc","tog","shA","road","swim","e-fail"],unk:["pc","tog","shA","road","swim","e-unk"],nos:["pc","tog","shA","road","nos","e-nos"],deal:["pc","deal","e-deal"],rocco:["pc","split","shB","e-rocco"],sac:["pc","split","shB","e-sac"],def:["pc","split","shB","e-def"]};
+let lastEnd="";
+const plan=()=>{const p=S.p,e=ending(p),[n,d,k]=END[e];$("#p-savo").textContent=money(+p.sav);$("#res-n").textContent=n;$("#res-d").textContent=d;const r=$("#res");r.className="res "+k;if(e!==lastEnd){void r.offsetWidth;r.classList.add("pulse");lastEnd=e}const on=new Set(PATH[e]);$$("#tree li").forEach(li=>li.classList.toggle("on",on.has(li.dataset.n)));
+ const tog=p.tog==="tog"&&p.men==="shoot";$("#p-road").disabled=!tog;$("#p-exit").disabled=!(tog&&p.road==="swim");$("#p-tower").disabled=!(p.tog==="split"&&p.men==="shoot")};
+
+/* ---------- boot ---------- */
+const start=d=>{try{merge(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}merge(d);
+ $("#q").value=S.q||"";$("#hide").checked=!!S.hide;P.forEach(k=>{const el=$("#p-"+k);if(el)el.value=S.p[k]});
+ refresh();applyFilter();plan()};
+const H=window.claude&&window.claude.hot;
+if(H&&H.ready)H.ready(d=>start(d||{}));else start((H&&H.data)||{});
+if(H&&H.snapshot)H.snapshot(()=>S);
+
+/* events */
+document.addEventListener("click",e=>{const c=e.target.closest(".chk");if(c){toggle(c.dataset.id);return}const o=e.target.closest(".op");if(o){openD(o.dataset.id);return}if(e.target.closest("[data-close]"))closeD();const ch=e.target.closest(".chip");if(ch){S.f=ch.dataset.f;save();applyFilter()}});
+$("#dprev").addEventListener("click",()=>step(-1));$("#dnext").addEventListener("click",()=>step(1));$("#ddone").addEventListener("click",()=>{if(cur)toggle(cur.id)});
+document.addEventListener("keydown",e=>{if(dlg.hidden)return;if(e.key==="Escape")closeD();else if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);else if(e.key==="Tab"){const f=$$("#dlg button:not([disabled])");const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+$("#q").addEventListener("input",e=>{S.q=e.target.value;save();applyFilter()});
+$("#hide").addEventListener("change",e=>{S.hide=e.target.checked;save();applyFilter()});
+$("#planner").addEventListener("input",e=>{const k=e.target.id.slice(2);if(P.includes(k)){S.p[k]=e.target.value;save();plan()}});
+$("#planner").addEventListener("submit",e=>e.preventDefault());
+document.addEventListener("pointermove",e=>{const c=e.target.closest&&e.target.closest(".cd");if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
+
+/* active nav */
+const navObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){$$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));const a=document.querySelector(`#nav a[href="#${en.target.id}"]`);if(a&&a.scrollIntoView&&window.innerWidth<1100){const nav=$("#nav");nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.clientWidth/2,behavior:"smooth"})}}})},{rootMargin:"-45% 0px -50% 0px"});
+["math","prologue","ch1","ch2","ch3","ch4","ch5","strangers","boosts","money","endings","sources"].forEach(id=>{const el=document.getElementById(id);if(el)navObs.observe(el)});
+
+/* grain texture */
+try{const cv=document.createElement("canvas");cv.width=cv.height=140;const x=cv.getContext("2d"),im=x.createImageData(140,140);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);$("#grain").style.backgroundImage=`url(${cv.toDataURL()})`}catch(e){$("#grain").remove()}
+
+/* reduced motion: stop SMIL */
+const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(rm)$$("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations());
+
+/* intro sequence */
+const intro=$("#intro");let seen=false;try{seen=sessionStorage.getItem("lr-intro")==="1"}catch(e){}
+const endIntro=()=>{if(intro.classList.contains("go"))return;intro.classList.add("go");intro.style.pointerEvents="none";try{sessionStorage.setItem("lr-intro","1")}catch(e){}setTimeout(()=>intro.classList.add("gone"),1200)};
+if(rm||seen)intro.classList.add("gone");else{setTimeout(endIntro,3000);intro.addEventListener("click",endIntro);addEventListener("keydown",endIntro,{once:true});addEventListener("wheel",endIntro,{once:true,passive:true});addEventListener("touchstart",endIntro,{once:true,passive:true})}
+
+/* export */
+addEventListener("claude:export",e=>e.detail.setRows("#chapters",TRACK.map(x=>({Chapter:x.ch.k+": "+x.ch.n,Type:TY[x.t],Mission:x.n,Story:x.num?x.num+" of 91":"",Character:WHO[x.w],"Start at":x.at||"",Contact:x.by||"",Trigger:x.go||(x.prev?"Opens after "+x.prev.n:""),Parts:(x.ps||[]).join("; "),Reward:x.r||"",Unlocks:x.u||"",Choices:(x.c||[]).map(c=>c[0]+(c[1]?" ("+c[1]+")":"")+(c[2]?" [best]":"")).join("; "),Missable:x.x||"",Notes:[x.why,x.tip,x.dis].filter(Boolean).join(" "),Done:S.done[x.id]?"Yes":"No"}))));
+}
+</script>
+</body>
+</html>
